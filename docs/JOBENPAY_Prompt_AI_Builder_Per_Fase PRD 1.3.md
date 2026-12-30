@@ -606,7 +606,7 @@ G8 lulus.
 
 **F9-3 Dokumentasi.** README; referensi API **dibangkitkan dari skema Zod** (bukan ditulis tangan); panduan integrasi REST/MCP dengan contoh klien per kategori (request/response nyata dari tes); runbook operasional (F8-10); dokumen keterbatasan jujur (kategori/sub-tipe SIMULATED dan alasannya); daftar semua AD final dan SG yang ditutup.
 
-**F9-4 Setup clean-room.** Dari repo bersih (clone baru, tanpa cache/env lama): ikuti README apa adanya sampai sistem berjalan; seed demo; smoke test akun juri (preset JUDGE) melalui UI. Catat setiap langkah yang gagal/ambigu dan perbaiki dokumentasi.
+**F9-4 Setup clean-room.** Dari repo bersih (clone baru, tanpa cache/env lama): ikuti README apa adanya sampai sistem berjalan; seed demo; smoke test akun evaluator demo (preset JUDGE) melalui UI. Catat setiap langkah yang gagal/ambigu dan perbaiki dokumentasi.
 
 **F9-5 Audit akhir.** Reviewer AI independen (sesi bersih, prompt adversarial) **dan** manusia mengaudit modul uang (`money.js`, posting, executor), ledger, dan auth. Output: daftar temuan (severity, berkas, bukti, perbaikan). Semua temuan tinggi/menengah ditutup dengan tes regresi sebelum lanjut.
 

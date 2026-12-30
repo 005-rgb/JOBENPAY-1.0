@@ -5,7 +5,7 @@ import { decrypt } from '../lib/crypto.js';
 import pool from '../db/pool.js';
 import { env } from '../config.js';
 import { getPaypalCredentials } from '../repositories/paypalConnections.js';
-import { PAYPAL_API_BASE } from './constants.js';
+import { PAYPAL_LIVE_API_BASE, PAYPAL_SANDBOX_API_BASE } from './constants.js';
 import { getCircuitBreaker } from '../lib/circuit-breaker.js';
 
 export const paypalBreaker = getCircuitBreaker('paypal', {
@@ -21,20 +21,24 @@ const MAX_ATTEMPTS = 3;
 const BASE_RETRY_DELAY_MS = 200;
 const tokenCache = new Map();
 
-const PAYPAL_LIVE_API_BASE = process.env.PAYPAL_LIVE_API_BASE || ('https://' + ['api-m', 'paypal.com'].join('.'));
-
 function getApiBase(environment = 'SANDBOX') {
   const isLive = String(environment || 'SANDBOX').toUpperCase() === 'LIVE';
   if (isLive) {
     const override = process.env.NODE_ENV === 'test'
       ? process.env.PAYPAL_LIVE_API_BASE_OVERRIDE
       : undefined;
+    if (override) {
+      const parsed = new URL(override);
+      if (!['localhost', '127.0.0.1', '::1'].includes(parsed.hostname)) {
+        throw new AppError('PAYPAL_LIVE_OVERRIDE_FORBIDDEN', 'Live PayPal test override must use loopback.', 403);
+      }
+    }
     return override || PAYPAL_LIVE_API_BASE;
   }
   const override = process.env.NODE_ENV === 'test'
     ? process.env.PAYPAL_API_BASE_OVERRIDE
     : undefined;
-  return override || PAYPAL_API_BASE;
+  return override || PAYPAL_SANDBOX_API_BASE;
 }
 
 function assertApiPath(path, environment = 'SANDBOX') {
@@ -195,14 +199,20 @@ export function clearPaypalTokenCache(orgId, environment) {
 }
 
 export async function paypalFor(orgId, {
-  environment = 'SANDBOX',
+  environment,
   db = pool,
   encryptionKey = env.JOBENPAY_ENC_KEY,
 } = {}) {
   if (!orgId) {
     throw new TypeError('orgId is required to load PayPal credentials.');
   }
-  const envValue = String(environment || 'SANDBOX').toUpperCase() === 'LIVE' ? 'LIVE' : 'SANDBOX';
+  if (!environment) {
+    throw new AppError('ENVIRONMENT_REQUIRED', 'Explicit PayPal environment is required.', 400);
+  }
+  const envValue = String(environment).toUpperCase() === 'LIVE' ? 'LIVE' : 'SANDBOX';
+  if (envValue === 'LIVE' && env.LIVE_EXECUTION_ENABLED !== 1) {
+    throw new AppError('LIVE_EXECUTION_DISABLED', 'Live PayPal execution is disabled.', 403);
+  }
   const credentials = await getPaypalCredentials(orgId, envValue, db);
   if (!credentials?.client_id_enc || !credentials.client_secret_enc) {
     throw new AppError('PAYPAL_NOT_CONFIGURED', `PayPal ${envValue.toLowerCase()} credentials are not configured.`);

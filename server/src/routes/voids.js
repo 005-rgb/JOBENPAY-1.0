@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { AppError } from '../lib/errors.js';
 import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const voidsRouter = Router();
 
@@ -23,7 +24,7 @@ const createVoidBodySchema = z.object({
 
 voidsRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -67,8 +68,11 @@ voidsRouter.post('/', async (req, res, next) => {
         }
       }
 
-      const agentId = req.agent?.id || '00000000-0000-4000-8000-000000000001';
-      const mandateVersionId = req.mandate?.versionId || '00000000-0000-4000-8000-000000000001';
+      const agentId = req.agent?.id;
+      const mandateVersionId = req.mandate?.versionId;
+      if (!agentId || !mandateVersionId) {
+        throw new AppError('UNAUTHENTICATED', 401, 'Authenticated agent and mandate context are required.');
+      }
 
       const inserted = await tx.query(`
         INSERT INTO transaction_intents (
@@ -76,7 +80,7 @@ voidsRouter.post('/', async (req, res, next) => {
           amount_minor, currency, counterparty_id, mandate_version_id,
           request_hash, idempotency_key, metadata, environment
         ) VALUES (
-          $1, $2, 'VOID', $3, 'SUBMITTED',
+          $1, $2, 'VOID', $3, 'NEEDS_APPROVAL',
           $4, $5, $6, $7,
           $8, $9, $10, $11
         ) RETURNING *
@@ -109,7 +113,7 @@ voidsRouter.post('/', async (req, res, next) => {
 
 voidsRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -135,7 +139,7 @@ voidsRouter.get('/', async (req, res, next) => {
 
 voidsRouter.get('/:id', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 

@@ -24,10 +24,10 @@ export const webhooksRouter = express.Router();
 export function verifyEnvironmentHmac(rawBody, signature, environment) {
   const isLive = environment === 'LIVE';
   const secret = isLive
-    ? (env.PAYPAL_WEBHOOK_SECRET_LIVE || process.env.PAYPAL_WEBHOOK_SECRET_LIVE || 'jobenpay_live_webhook_secret_key_prod')
-    : (env.PAYPAL_WEBHOOK_SECRET_SANDBOX || process.env.PAYPAL_WEBHOOK_SECRET_SANDBOX || env.PAYPAL_WEBHOOK_SECRET || 'jobenpay_sbx_webhook_secret_key');
+    ? env.PAYPAL_WEBHOOK_SECRET_LIVE
+    : (env.PAYPAL_WEBHOOK_SECRET_SANDBOX || env.PAYPAL_WEBHOOK_SECRET);
 
-  if (!signature) {
+  if (!secret || !signature) {
     return false;
   }
 
@@ -81,19 +81,16 @@ function createPaypalWebhookHandler(targetEnv) {
         return res.status(400).json({ error: { code: 'WEBHOOK_INVALID_BODY', message: 'Webhook event is missing required fields.' } });
       }
 
-      // 2. Verify signature
+      // 2. Verify signature; no signature or unconfigured secret rejects closed.
       const hmacSig = req.get('x-jobenpay-signature') || req.get('paypal-transmission-sig') || req.get('x-paypal-signature');
-      // If HMAC header is present, verify against environment-specific secret
-      if (hmacSig) {
-        const isValid = verifyEnvironmentHmac(rawString, hmacSig, targetEnv);
-        if (!isValid) {
-          return res.status(401).json({
-            error: {
-              code: 'INVALID_WEBHOOK_SIGNATURE',
-              message: `Webhook signature verification failed for ${targetEnv} environment.`,
-            },
-          });
-        }
+      const isValid = verifyEnvironmentHmac(rawString, hmacSig, targetEnv);
+      if (!isValid) {
+        return res.status(401).json({
+          error: {
+            code: 'INVALID_WEBHOOK_SIGNATURE',
+            message: `Webhook signature verification failed for ${targetEnv} environment.`,
+          },
+        });
       }
 
       // 3. Extract target transaction identifier if present
@@ -103,7 +100,7 @@ function createPaypalWebhookHandler(targetEnv) {
       if (targetRef) {
         // Enforce: Sandbox webhook CANNOT mutate Live transactions
         const checkOpposite = await pool.query(
-          `SELECT intent_id, environment FROM transaction_intents
+          `SELECT intent_id, org_id, environment FROM transaction_intents
            WHERE (intent_id::text = $1 OR idempotency_key = $1)
            LIMIT 1`,
           [targetRef],
@@ -123,12 +120,15 @@ function createPaypalWebhookHandler(targetEnv) {
               },
             });
           }
+          if (row.environment === targetEnv) {
+            matchedOrgId = row.org_id;
+          }
         }
       }
 
       // 4. Token validation and Org identification
       const webhookToken = req.params?.webhookToken;
-      let matchedOrgId = req.headers['x-org-id'] || event.resource?.custom || null;
+      let matchedOrgId = null;
       if (webhookToken) {
         const conn = await findPaypalConnectionByWebhookToken(webhookToken);
         if (!conn) {
@@ -154,8 +154,16 @@ function createPaypalWebhookHandler(targetEnv) {
         matchedOrgId = conn.org_id;
       }
 
-      // 5. Log and record event
-      const orgId = matchedOrgId || '00000000-0000-4000-8000-000000000001';
+      // 5. Log and record event. HMAC routes without a verified transaction/token never infer a tenant.
+      if (!matchedOrgId) {
+        return res.status(403).json({
+          error: {
+            code: 'WEBHOOK_TENANT_NOT_VERIFIED',
+            message: 'Webhook tenant could not be verified from the environment and transaction context.',
+          },
+        });
+      }
+      const orgId = matchedOrgId;
       try {
         await pool.query(
           `INSERT INTO payment_webhook_events (

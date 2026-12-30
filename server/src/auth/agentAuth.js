@@ -95,6 +95,9 @@ export function createAgentAuth({
         throw authError('ORG_ARCHIVED', 403);
       }
 
+      if (stored.environment && stored.environment !== parsed.environment) {
+        throw authError('CROSS_ENVIRONMENT_CONTAMINATION', 400);
+      }
       if (!(await touchKey(stored.org_id, stored.id))) {
         throw authError('UNAUTHENTICATED', 401);
       }
@@ -102,7 +105,7 @@ export function createAgentAuth({
         throw authError('RATE_LIMITED', 429);
       }
 
-      req.agent = { id: stored.agent_id, orgId: stored.org_id };
+      req.agent = { id: stored.agent_id, orgId: stored.org_id, environment: parsed.environment };
       next();
     } catch (error) {
       next(error);

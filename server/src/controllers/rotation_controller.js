@@ -1,15 +1,17 @@
 // @ts-check
 import { rotateAgentApiKey, rotateLedgerSigningKey } from '../services/secret_rotation.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export async function rotateApiKey(req, res) {
   try {
     const agentId = req.params.agent_id || req.params.id || req.body?.agent_id;
-    const callerOrgId = req.org?.id || req.session?.current_org_id;
-    const orgId = callerOrgId || req.orgId || req.body?.org_id || req.headers['x-org-id'] || req.user?.org_id;
-    const userId = req.user?.id || '00000000-0000-0000-0000-000000000000';
+    const orgId = requireOrgId(req);
+    const userId = req.user?.id;
 
-    if (!agentId || !orgId) {
-      return res.status(400).json({ error: 'AGENT_ID_AND_ORG_ID_REQUIRED' });
+    if (!agentId || !userId) {
+      return res.status(401).json({
+        error: { code: 'UNAUTHENTICATED', message: 'Authenticated user and agent are required.' },
+      });
     }
 
     const result = await rotateAgentApiKey(agentId, orgId, userId);
@@ -22,11 +24,7 @@ export async function rotateApiKey(req, res) {
 
 export async function rotateLedgerKey(req, res) {
   try {
-    const callerOrgId = req.org?.id || req.session?.current_org_id;
-    const orgId = callerOrgId || req.orgId || req.body?.org_id || req.headers['x-org-id'] || req.user?.org_id;
-    if (!orgId) {
-      return res.status(400).json({ error: 'ORG_ID_REQUIRED' });
-    }
+    const orgId = requireOrgId(req);
 
     const result = await rotateLedgerSigningKey(orgId);
     return res.status(200).json(result);

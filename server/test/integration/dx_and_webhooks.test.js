@@ -134,7 +134,7 @@ test('DX Endpoints & Environment Webhooks (PRD 3.0)', async (t) => {
     assert.equal(cloned.rows[0].metadata?.cloned_from_live, liveIntentId);
   });
 
-  await t.test('POST /api/v1/webhooks/sbx/paypal blocks mutation of LIVE transactions', async () => {
+  await t.test('POST /api/v1/webhooks/sbx/paypal rejects unsigned LIVE transaction payload', async () => {
     const payload = {
       id: `wh_evt_${Date.now()}`,
       event_type: 'PAYMENT.CAPTURE.COMPLETED',
@@ -148,14 +148,13 @@ test('DX Endpoints & Environment Webhooks (PRD 3.0)', async (t) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Org-Id': orgId,
       },
       body: JSON.stringify(payload),
     });
 
-    assert.equal(res.status, 403);
+    assert.equal(res.status, 401);
     const body = await res.json();
-    assert.equal(body.error.code, 'CROSS_ENVIRONMENT_MUTATION_BLOCKED');
+    assert.equal(body.error.code, 'INVALID_WEBHOOK_SIGNATURE');
   });
 
   await t.test('Shadow Mode evaluates without executing payout', async () => {

@@ -35,7 +35,7 @@ Only dependencies with licenses in the repository allowlist are included.
 - `cookie-parser` 1.4.7 — MIT
 - `cookie-parser/node_modules/cookie-signature` 1.0.6 — MIT
 - `cookie-signature` 1.2.2 — MIT
-- `cross-spawn` 7.0.6 — MIT
+- `cross-spawn` 7.1.2 — MIT
 - `debug` 4.4.3 — MIT
 - `depd` 2.0.0 — MIT
 - `dunder-proto` 1.0.1 — MIT
@@ -79,7 +79,6 @@ Only dependencies with licenses in the repository allowlist are included.
 - `istanbul-reports` 3.2.0 — BSD-3-Clause
 - `locate-path` 6.0.0 — MIT
 - `make-dir` 4.0.0 — MIT
-- `make-dir/node_modules/semver` 7.8.5 — ISC
 - `math-intrinsics` 1.1.0 — MIT
 - `media-typer` 1.1.1 — MIT
 - `merge-descriptors` 2.0.0 — MIT
@@ -128,6 +127,7 @@ Only dependencies with licenses in the repository allowlist are included.
 - `router` 2.2.0 — MIT
 - `safe-stable-stringify` 2.5.0 — MIT
 - `safer-buffer` 2.1.2 — MIT
+- `semver` 7.8.6 — ISC
 - `send` 1.2.1 — MIT
 - `serve-static` 2.2.1 — MIT
 - `setprototypeof` 1.2.0 — ISC

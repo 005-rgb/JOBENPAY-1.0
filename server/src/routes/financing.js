@@ -10,6 +10,7 @@ import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
 import { financingProposalSchema, calculateFinancingSchedule } from '../../../shared/financing.js';
 import { PartnerSimulatorProvider } from '../services/partnerSimulator.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const financingRouter = Router();
 
@@ -24,7 +25,7 @@ const repayBodySchema = z.object({
 
 financingRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -96,7 +97,8 @@ financingRouter.post('/', async (req, res, next) => {
       }
 
       const agentId = req.user?.id || req.agent?.id || '00000000-0000-4000-8000-000000000000';
-      const mandateVersionId = req.mandate?.current_version_id || '00000000-0000-4000-8000-000000000001';
+      const mandateVersionId = req.mandate?.current_version_id;
+      if (!mandateVersionId) throw new AppError('UNAUTHENTICATED', 401, 'Mandate context is required.');
       const reqHash = `fin_${facilityType}_${principalAmountMinor}_${counterpartyId}`;
 
       // Insert transaction_intents (Tier C requires approval)
@@ -173,7 +175,7 @@ financingRouter.post('/', async (req, res, next) => {
 
 financingRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
     const result = await query(
       `SELECT i.*, f.facility_type, f.principal_amount_minor, f.interest_bps,
@@ -204,7 +206,7 @@ financingRouter.get('/', async (req, res, next) => {
 
 financingRouter.get('/:intentId', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
     const { intentId } = req.params;
 
@@ -234,7 +236,7 @@ financingRouter.get('/:intentId', async (req, res, next) => {
 
 financingRouter.post('/:intentId/repay', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const { intentId } = req.params;
 
     const parsed = repayBodySchema.safeParse(req.body);

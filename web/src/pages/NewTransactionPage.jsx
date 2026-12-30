@@ -62,6 +62,12 @@ export function NewTransactionPage() {
   const [isDelayingLive, setIsDelayingLive] = useState(false);
   const delayTimerRef = React.useRef(null);
 
+  const { data: runtimeConfig } = useQuery({
+    queryKey: ['auth-config'],
+    queryFn: async () => apiClient.get('/auth/config'),
+  });
+  const universalTransactionsEnabled = runtimeConfig?.universalTransactionsEnabled === true;
+
   useEffect(() => {
     return () => {
       if (delayTimerRef.current) clearTimeout(delayTimerRef.current);
@@ -352,6 +358,13 @@ export function NewTransactionPage() {
       </div>
 
       <div className={styles.formCard}>
+        {!universalTransactionsEnabled ? (
+          <div role="status">
+            <h1 className={styles.pageTitle}>Transaction proposals are unavailable</h1>
+            <p className={styles.pageSubtitle}>Universal transaction category proposals are currently disabled.</p>
+          </div>
+        ) : (
+          <>
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--jp-border)', paddingBottom: '16px' }}>
           <div>
@@ -1242,6 +1255,8 @@ export function NewTransactionPage() {
             </button>
           </div>
         </form>
+          </>
+        )}
       </div>
     </div>
   );

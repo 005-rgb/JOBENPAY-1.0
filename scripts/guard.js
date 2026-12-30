@@ -41,12 +41,12 @@ check(/MIT License/i.test(licenseText), 'LICENSE must be MIT.');
 const readmeText = readText('README.md');
 const requiredReadmeSections = [
   '1. What it is and the problem',
-  '2. Demo: hosted URL + judge credentials',
+  '2. Demo: hosted URL + evaluator credentials',
   '3. Run it yourself',
   '4. How PayPal is used and how AI is used',
   '5. Architecture',
   '6. Security model and honest limits',
-  '7. Built during the submission period',
+  '7. Core system capabilities',
   '8. Testing instructions',
   "9. What's next",
   '10. License',
@@ -132,9 +132,9 @@ for (const file of scanPaths) {
   const absolute = path.join(root, file);
   if (!fs.existsSync(absolute)) continue;
   const content = fs.readFileSync(absolute, 'utf8');
-  const withoutSandboxHost = content.replace(/api-m\.sandbox\.paypal\.com/ig, '');
-  if (/api-m\.paypal\.com/i.test(withoutSandboxHost)) {
-    errors.push(`Live PayPal host found in ${file}. Use sandbox URL only.`);
+  if (/api-m\.paypal\.com/i.test(content)
+    && file.replaceAll('\\', '/') !== 'server/src/paypal/constants.js') {
+    errors.push(`Live PayPal host found outside server/src/paypal/constants.js: ${file}.`);
   }
 }
 

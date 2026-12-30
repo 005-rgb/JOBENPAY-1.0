@@ -10,12 +10,13 @@ import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
 import { debitProposalSchema, debitAuthorizationSchema, validateDebitAuthorization } from '../../../shared/debit.js';
 import { PartnerSimulatorProvider } from '../services/partnerSimulator.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const debitRouter = Router();
 
 debitRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -66,7 +67,8 @@ debitRouter.post('/', async (req, res, next) => {
       validateDebitAuthorization({ authorization, requestedAmountMinor: amtBig, now: new Date() });
 
       const agentId = req.user?.id || req.agent?.id || '00000000-0000-4000-8000-000000000000';
-      const mandateVersionId = req.mandate?.current_version_id || '00000000-0000-4000-8000-000000000001';
+      const mandateVersionId = req.mandate?.current_version_id;
+      if (!mandateVersionId) throw new AppError('UNAUTHENTICATED', 401, 'Mandate context is required.');
       const reqHash = `deb_${authId}_${amountMinor}_${counterpartyId}`;
 
       // Insert transaction_intents (Tier C always requires approval)
@@ -121,7 +123,7 @@ debitRouter.post('/', async (req, res, next) => {
 
 debitRouter.post('/authorizations', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const parsed = debitAuthorizationSchema.safeParse(req.body);
@@ -154,7 +156,7 @@ debitRouter.post('/authorizations', async (req, res, next) => {
 
 debitRouter.post('/authorizations/:authId/revoke', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const { authId } = req.params;
 
     const resRev = await query(
@@ -181,7 +183,7 @@ debitRouter.post('/authorizations/:authId/revoke', async (req, res, next) => {
 
 debitRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
     const result = await query(
       `SELECT i.*, e.auth_id, e.status as execution_status, e.provider
@@ -210,7 +212,7 @@ debitRouter.get('/', async (req, res, next) => {
 
 debitRouter.get('/:intentId', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
     const { intentId } = req.params;
 

@@ -950,7 +950,7 @@ Invite team members and assign granular roles:
 - **APPROVER:** Authorized to review and approve transaction proposals in dual-custody queues.
 - **OPERATOR:** Day-to-day transaction creation and status tracking.
 - **VIEWER:** Read-only access for compliance and financial auditors.
-- **JUDGE:** Dedicated hackathon evaluation role with full audit, simulation, and approval privileges.
+- **JUDGE:** Dedicated oversight role for controlled demo, audit, simulation, and approval workflows.
 
 ### Connected Modules
 - Assign roles for [Approvals Queue](#activity-approvals).

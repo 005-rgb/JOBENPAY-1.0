@@ -83,7 +83,9 @@ export async function processWebhook(job, { db, paypalFor = defaultPaypalFor } =
     }
     let response;
     try {
-      const paypal = await paypalFor(orgId, { db });
+      const environment = request.environment;
+      if (!environment) throw new TypeError('process_webhook requires explicit transaction environment.');
+      const paypal = await paypalFor(orgId, { environment, db });
       response = await paypal.request(
         'GET',
         `/v1/payments/payouts/${encodeURIComponent(request.paypal_ref)}?page=1&page_size=100`,

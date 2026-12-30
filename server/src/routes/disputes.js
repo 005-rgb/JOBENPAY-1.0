@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { AppError } from '../lib/errors.js';
 import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const disputesRouter = Router();
 
@@ -24,7 +25,7 @@ const createDisputeBodySchema = z.object({
 
 disputesRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -57,8 +58,11 @@ disputesRouter.post('/', async (req, res, next) => {
         return { row, replayed: true };
       }
 
-      const agentId = req.agent?.id || '00000000-0000-4000-8000-000000000001';
-      const mandateVersionId = req.mandate?.versionId || '00000000-0000-4000-8000-000000000001';
+      const agentId = req.agent?.id;
+      const mandateVersionId = req.mandate?.versionId;
+      if (!agentId || !mandateVersionId) {
+        throw new AppError('UNAUTHENTICATED', 401, 'Authenticated agent and mandate context are required.');
+      }
       const actualCounterpartyId = counterpartyId || '00000000-0000-4000-8000-000000000007';
 
       const inserted = await tx.query(`
@@ -67,7 +71,7 @@ disputesRouter.post('/', async (req, res, next) => {
           amount_minor, currency, counterparty_id, mandate_version_id,
           request_hash, idempotency_key, metadata, environment
         ) VALUES (
-          $1, $2, 'DISPUTE', $3, 'SUBMITTED',
+          $1, $2, 'DISPUTE', $3, 'NEEDS_APPROVAL',
           $4, $5, $6, $7,
           $8, $9, $10, $11
         ) RETURNING *
@@ -122,7 +126,7 @@ disputesRouter.post('/', async (req, res, next) => {
 
 disputesRouter.get('/:id', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -147,7 +151,7 @@ disputesRouter.get('/:id', async (req, res, next) => {
 
 disputesRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
     const result = await query(`
       SELECT ti.intent_id, ti.intent_id AS id, ti.sub_type, ti.status, ti.amount_minor, ti.currency,

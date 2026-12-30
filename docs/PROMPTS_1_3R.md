@@ -1,7 +1,7 @@
 # JOBENPAY — PROMPTS_1_3R (Brownfield) · Paket prompt agen untuk PRD 1.3-R
 **Acuan spesifikasi:** `docs/spec/PRD_1_3R.md` (selanjutnya "PRD-R") · pelengkap `docs/EVOLUTION.md` · basis kode: PRD v1.2 **yang sudah berjalan**.
 **Paket ini menggantikan** "Prompt AI Builder per Fase F0–F9" untuk proyek Anda, karena paket itu mengasumsikan repo kosong (F0-3, F1, F2 membangun ulang auth, org, klien PayPal, agen, job, ledger, uang, payee, AI, mandat, design system yang sudah ada di 1.2). Yang dipertahankan dari paket itu: spec-lock, spike Sandbox + matriks, fake PayPal berbasis cassette + contract test, tes dibangkitkan dari data, `ccc-check`, protokol berhenti.
-**Mulai hanya setelah:** kompetisi/penjurian selesai ATAU di cabang `v13` + staging + DB terpisah. **Jangan men-deploy ke situs yang sedang dinilai juri.**
+**Mulai hanya setelah:** cabang kerja, staging, dan database terisolasi tersedia. **Jangan deploy perubahan yang belum tervalidasi langsung ke production.**
 
 ---
 
@@ -255,7 +255,7 @@ Berhenti mengubah kode. Baca Blockers PROGRESS.md. Jelaskan akar masalah ≤10 b
 ## BW-19 — Hardening, chaos, regresi penuh, rilis staging 🔒
 - **Prasyarat:** BW-18. **Baca:** PRD-R §12, §13, §15.
 - **Bangun/lakukan:** suite keamanan (IDOR semua endpoint baru, CSRF, mandat v1 tak bisa kategori baru, MCP tanpa tool terlarang, rahasia tak di log/cassette); chaos: matikan DB/AI/provider/worker saat beban → tidak ada AUTO_APPROVE/efek ganda; 200 duplikat + crash per primitif; verifikasi `verifyChain` + `verifyJournal` + `verifySar` setelah seluruh suite; ccc-check semua kategori; coverage ≥ 90% modul keputusan/jurnal/eksekusi (c8); `docs/` (PRD-R final, traceability 100% terisi, runbook, ringkasan keterbatasan Sandbox jujur); tabel klaim→bukti di README; rilis ke **staging**; satu rekaman nyata Sandbox per kategori (M-REAL, manual).
-- **Selesai bila (GB5):** seluruh §15 PRD-R hijau; Pemeriksa penuh tanpa temuan kritis/tinggi; golden 1.2 identik; traceability 100%. Rilis produksi (jika ada) = keputusan manusia terpisah setelah penjurian.
+- **Selesai bila (GB5):** seluruh §15 PRD-R hijau; Pemeriksa penuh tanpa temuan kritis/tinggi; golden 1.2 identik; traceability 100%. Rilis produksi memerlukan tinjauan kesiapan operasional, keamanan, dan bisnis oleh pemilik.
 - **Commit:** `test(BW-19): hardening, chaos, full regression, staging release`
 
 ---

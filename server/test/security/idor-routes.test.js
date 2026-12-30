@@ -124,8 +124,6 @@ const EXPLICIT_EXCEPTIONS = new Map([
   ['POST /payments/:txId/capture', 'Capture payment'],
   ['POST /payments/:txId/refund', 'Refund payment'],
   ['GET /payments/webhooks', 'List payment webhooks'],
-  ['POST /payments/webhooks/:gateway', 'Inbound gateway webhook receiver'],
-  ['POST /webhooks/payments/:gateway', 'Top-level raw body payment webhook receiver'],
   // test-changed: PRD 3.0 multi-environment credentials, webhooks and developer experience endpoints
   ['GET /paypal/credentials', 'Retrieves PayPal connector credentials for session tenant and environment'],
   ['PUT /paypal/credentials', 'Updates PayPal connector credentials for session tenant and environment'],

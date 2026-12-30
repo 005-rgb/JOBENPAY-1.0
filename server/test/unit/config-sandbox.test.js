@@ -40,6 +40,50 @@ test('PayPal endpoint override is limited to local test servers', () => {
   assert.match(development.stderr, /local tests/);
 });
 
+test('transaction categories and payment mocks default off and mock payments cannot run in production', () => {
+  const defaults = spawnSync(process.execPath, [
+    '--input-type=module',
+    '-e',
+    `import(${JSON.stringify(configUrl)}).then(({ env }) => console.log(JSON.stringify({ universalTx: env.UNIVERSAL_TX_ENABLED, polMock: env.POL_MOCK_ENABLED })))`,
+  ], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      NODE_ENV: 'development',
+      UNIVERSAL_TX_ENABLED: undefined,
+      POL_MOCK_ENABLED: undefined,
+    },
+  });
+  assert.equal(defaults.status, 0, defaults.stderr);
+  assert.deepEqual(JSON.parse(defaults.stdout.trim()), { universalTx: 0, polMock: 0 });
+
+  const productionMock = importConfig({
+    NODE_ENV: 'production',
+    DATABASE_URL: 'postgresql://localhost/jobenpay?sslmode=disable',
+    PUBLIC_BASE_URL: 'https://secure.jobenapp.cloud',
+    UPLOAD_DIR: 'C:\\private\\jobenpay\\uploads',
+    POL_MOCK_ENABLED: '1',
+  });
+  assert.notEqual(productionMock.status, 0);
+  assert.match(productionMock.stderr, /POL_MOCK_ENABLED cannot be enabled in production/);
+});
+
+test('LIVE execution is disabled by default and requires explicit enablement', () => {
+  const defaultLive = importConfig({ NODE_ENV: 'test', LIVE_EXECUTION_ENABLED: undefined });
+  assert.equal(defaultLive.status, 0, defaultLive.stderr);
+
+  const liveDisabled = spawnSync(process.execPath, [
+    '--input-type=module',
+    '-e',
+    `import(${JSON.stringify(configUrl)}).then(({ env }) => console.log(env.LIVE_EXECUTION_ENABLED))`,
+  ], {
+    encoding: 'utf8',
+    env: { ...process.env, NODE_ENV: 'development', LIVE_EXECUTION_ENABLED: '0' },
+  });
+  assert.equal(liveDisabled.status, 0, liveDisabled.stderr);
+  assert.equal(liveDisabled.stdout.replace(/\x1B\[[0-9;]*m/g, '').trim(), '0');
+});
+
 test('production requires PostgreSQL, allows plaintext only over loopback, and requires absolute uploads', () => {
   const base = {
     NODE_ENV: 'production',

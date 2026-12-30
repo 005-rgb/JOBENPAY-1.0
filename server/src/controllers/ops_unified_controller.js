@@ -4,18 +4,10 @@ import { createEscrow, getEscrow } from '../services/escrow_service.js';
 import { FAIL_CLOSED_MATRIX } from '../../../shared/fail-closed.js';
 import { AGGREGATE_STATES, AGGREGATE_TRANSITIONS } from '../../../shared/state-machine.js';
 import { AppError } from '../lib/errors.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export function resolveOrgId(req) {
-  return (
-    req.org?.id ||
-    req.session?.current_org_id ||
-    req.session?.org_id ||
-    req.user?.org_id ||
-    req.headers?.['x-org-id'] ||
-    req.query?.org_id ||
-    req.body?.org_id ||
-    null
-  );
+  return requireOrgId(req);
 }
 
 export async function getEntitiesHandler(req, res, next) {
@@ -36,10 +28,7 @@ export async function getEntitiesHandler(req, res, next) {
 
 export async function postEntityHandler(req, res, next) {
   try {
-    const orgId = req.body?.org_id || resolveOrgId(req);
-    if (!orgId) {
-      throw new AppError('UNAUTHORIZED', 401, 'Organization context required');
-    }
+    const orgId = resolveOrgId(req);
     const environment = req.environment || req.body?.environment || req.headers?.['x-environment'] || 'SANDBOX';
     const entity = await registerEntity(orgId, { ...req.body, environment });
     res.status(201).json({
@@ -69,10 +58,7 @@ export async function getEscrowHandler(req, res, next) {
 
 export async function postEscrowHandler(req, res, next) {
   try {
-    const orgId = req.body?.org_id || resolveOrgId(req);
-    if (!orgId) {
-      throw new AppError('UNAUTHORIZED', 401, 'Organization context required');
-    }
+    const orgId = resolveOrgId(req);
     const environment = req.environment || req.body?.environment || req.headers?.['x-environment'] || 'SANDBOX';
     const result = await createEscrow(orgId, {
       escrowType: req.body?.escrow_type,

@@ -9,6 +9,7 @@ import { AppError } from '../lib/errors.js';
 import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
 import { validateScheduledTime } from '../../../shared/scheduled.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const scheduledRouter = Router();
 
@@ -24,7 +25,7 @@ const createScheduledBodySchema = z.object({
 
 scheduledRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -71,7 +72,7 @@ scheduledRouter.post('/', async (req, res, next) => {
         [orgId, targetEnv]
       );
       const mandate = mandateRes.rows[0];
-      const mandateVersionId = mandate?.id || '00000000-0000-4000-8000-000000000003';
+      const mandateVersionId = mandate?.id;
 
       if (mandate?.valid_to) {
         try {
@@ -81,7 +82,10 @@ scheduledRouter.post('/', async (req, res, next) => {
         }
       }
 
-      const agentId = req.agent?.id || '00000000-0000-4000-8000-000000000002';
+      const agentId = req.agent?.id;
+      if (!mandateVersionId || !agentId) {
+        throw new AppError('UNAUTHENTICATED', 401, 'Authenticated agent and active mandate are required.');
+      }
       const requestHash = `hash_${Date.now()}_${idempotencyKey}`;
 
       // Insert transaction_intents row
@@ -91,7 +95,7 @@ scheduledRouter.post('/', async (req, res, next) => {
           amount_minor, currency, counterparty_id, mandate_version_id,
           request_hash, idempotency_key, metadata, environment
         ) VALUES (
-          $1, $2, 'SCHEDULED', $3, 'SCHEDULED',
+          $1, $2, 'SCHEDULED', $3, 'NEEDS_APPROVAL',
           $4, $5, $6, $7,
           $8, $9, $10, $11
         ) RETURNING *
@@ -133,7 +137,7 @@ scheduledRouter.post('/', async (req, res, next) => {
 
 scheduledRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -155,7 +159,7 @@ scheduledRouter.get('/', async (req, res, next) => {
 
 scheduledRouter.post('/:id/cancel', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -171,7 +175,7 @@ scheduledRouter.post('/:id/cancel', async (req, res, next) => {
       }
 
       const intent = intentRes.rows[0];
-      if (intent.status !== 'SCHEDULED') {
+      if (!['SCHEDULED', 'NEEDS_APPROVAL'].includes(intent.status)) {
         throw new AppError('ILLEGAL_TRANSITION', `Cannot cancel intent in status ${intent.status}`, 409);
       }
 

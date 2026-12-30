@@ -1,6 +1,7 @@
 // @ts-check
 import { Router } from 'express';
 import { AppError } from '../lib/errors.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 import {
   listMembers,
   inviteMember,
@@ -10,17 +11,8 @@ import {
   revokeInvitation,
 } from '../services/member_service.js';
 
-const GLOBAL_DUMMY_ORG = '00000000-0000-4000-8000-000000000000';
-
 function resolveOrgId(req) {
-  let orgId = req.org?.id || req.membership?.org_id || req.session?.current_org_id || req.user?.org_id;
-  if ((!orgId || orgId === GLOBAL_DUMMY_ORG) && req.membership?.org_id) {
-    orgId = req.membership.org_id;
-  }
-  if (!orgId) {
-    throw new AppError('UNAUTHENTICATED', 401, 'Organization context required');
-  }
-  return orgId;
+  return requireOrgId(req);
 }
 
 function resolveUserId(req) {

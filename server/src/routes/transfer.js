@@ -9,6 +9,7 @@ import { AppError } from '../lib/errors.js';
 import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
 import { validateTransferParties } from '../../../shared/transfer.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const transferRouter = Router();
 
@@ -30,7 +31,7 @@ const createTransferBodySchema = z.object({
 
 transferRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -84,19 +85,22 @@ transferRouter.post('/', async (req, res, next) => {
         [orgId, targetEnv]
       );
       const mandate = mandateRes.rows[0];
-      const mandateVersionId = mandate?.id || '00000000-0000-4000-8000-000000000003';
+      const mandateVersionId = mandate?.id;
 
-      const agentId = req.agent?.id || '00000000-0000-4000-8000-000000000002';
+      const agentId = req.agent?.id;
+      if (!mandateVersionId || !agentId) {
+        throw new AppError('UNAUTHENTICATED', 401, 'Authenticated agent and active mandate are required.');
+      }
       const requestHash = `hash_${Date.now()}_${idempotencyKey}`;
 
-      // Insert transaction_intents row (status DRAFT -> SUBMITTED)
+      // Insert transaction_intents row pending human approval
       const insertIntent = await tx.query(`
         INSERT INTO transaction_intents (
           org_id, agent_id, category, sub_type, status,
           amount_minor, currency, counterparty_id, mandate_version_id,
           idempotency_key, request_hash, environment
         ) VALUES (
-          $1, $2, 'TRANSFER', $3, 'SUBMITTED',
+          $1, $2, 'TRANSFER', $3, 'NEEDS_APPROVAL',
           $4, $5, $6, $7,
           $8, $9, $10
         ) RETURNING *
@@ -142,7 +146,7 @@ transferRouter.post('/', async (req, res, next) => {
 
 transferRouter.get('/:id', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -171,7 +175,7 @@ transferRouter.get('/:id', async (req, res, next) => {
 
 transferRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 

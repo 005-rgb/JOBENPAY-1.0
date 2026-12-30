@@ -51,7 +51,6 @@ import { createCplRouter } from './routes/cpl.js';
 import { createJplRouter } from './routes/jpl.js';
 import { createOpsRouter } from './routes/ops.js';
 import { createPaymentsRouter } from './routes/payments.js';
-import { postWebhookHandler } from './controllers/payment_controller.js';
 import { environmentMiddleware } from './middleware/environment.js';
 import { createAgentsRouter } from './routes/agents.js';
 import { createOrgRouter } from './routes/org.js';
@@ -118,6 +117,7 @@ import {
 import { consumeGrant, createGrant, useGrant } from './repositories/stepUp.js';
 import { createSession, deleteSession, findSessionByCookie, touchSession } from './repositories/sessions.js';
 import { createUser, findUserByEmail, findUserById, recordLoginFailure, resetLoginFailure } from './repositories/users.js';
+import { createLoginChallenge } from './repositories/loginChallenges.js';
 import { enqueue, queueStats } from './jobs/queue.js';
 import { agentAuth } from './auth/agentAuth.js';
 import { registerAuthRoutes } from './auth/routes.js';
@@ -394,7 +394,7 @@ function requireCsrf(req, _res, next) {
 }
 
 function requireRole(...roles) {
-  return async function requireRoleMiddleware(req, res, next) {
+  const requireRoleMiddleware = async function requireRoleMiddleware(req, res, next) {
     try {
       const session = req.session;
       const user = await findUserById(GLOBAL_ORG_ID, session.user_id);
@@ -414,6 +414,8 @@ function requireRole(...roles) {
       next(error);
     }
   };
+  requireRoleMiddleware.allowedRoles = [...roles];
+  return requireRoleMiddleware;
 }
 
 function requireStepUp(purpose) {
@@ -488,7 +490,7 @@ export function createApp() {
     imgSrc.push('https://lh3.googleusercontent.com');
   }
 
-  app.set('trust proxy', true);
+  app.set('trust proxy', env.TRUST_PROXY === 1);
   app.disable('x-powered-by');
   app.use(helmet({
     contentSecurityPolicy: {
@@ -523,8 +525,12 @@ export function createApp() {
   }));
   app.use(cookieParser());
   app.use('/webhooks/paypal', express.raw({ type: 'application/json', limit: '1mb' }));
-  app.use('/webhooks/payments', express.raw({ type: 'application/json', limit: '1mb' }));
   app.use(express.json({ limit: '1mb', strict: false }));
+
+  app.post('/api/v1/payments/webhooks/:gateway', (_req, res) => res.status(404).json({
+    error: { code: 'NOT_FOUND', message: 'Endpoint not found.' },
+  }));
+
   app.use(environmentMiddleware);
   if (!existsSync(WEB_INDEX_FILE)) {
     app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
@@ -570,10 +576,9 @@ export function createApp() {
 
   app.use('/webhooks', webhooksRouter);
 
-  app.post('/webhooks/payments/:gateway', (req, res, next) => {
-    postWebhookHandler(req, res, next);
-  });
-
+  app.post('/webhooks/payments/:gateway', (_req, res) => res.status(404).json({
+    error: { code: 'NOT_FOUND', message: 'Endpoint not found.' },
+  }));
 
   app.post('/webhooks/paypal/:webhookToken', async (req, res, next) => {
     try {
@@ -610,7 +615,7 @@ export function createApp() {
         return res.status(400).json({ error: { code: 'WEBHOOK_NOT_CONFIGURED', message: 'Webhook verification is not configured.' } });
       }
 
-      const paypal = await paypalFor(connection.org_id);
+      const paypal = await paypalFor(connection.org_id, { environment: connection.environment, db: pool });
       const verification = await paypal.request(
         'POST',
         '/v1/notifications/verify-webhook-signature',
@@ -657,14 +662,148 @@ export function createApp() {
   });
 
   const api = express.Router();
+  const apiRouterMounts = [];
+  const mountApiRouter = (prefix, router) => {
+    if (prefix) api.use(prefix, router);
+    else api.use(router);
+    apiRouterMounts.push({ prefix: prefix || '', router });
+  };
+
+  const publicApiRoutes = new Set([
+    'GET /auth/config',
+    'POST /auth/google',
+    'POST /auth/login',
+    'POST /auth/register',
+    'POST /auth/resend-verification',
+    'POST /auth/verify-email',
+    'POST /verify/batch',
+    'POST /verify/receipt',
+  ]);
+  const readRoles = ['OWNER', 'ADMIN', 'APPROVER', 'OPERATOR', 'VIEWER'];
+  const createRoles = ['OWNER', 'ADMIN', 'OPERATOR'];
+  const decisionRoles = ['OWNER', 'ADMIN', 'APPROVER'];
+  const personalMutationPrefixes = ['/me/', '/users/', '/auth/password', '/auth/set-password'];
+  const categoryPrefixes = [
+    '/transactions', '/payouts', '/payout', '/sales', '/sale', '/refunds', '/refund',
+    '/voids', '/void', '/partials', '/partial', '/down-payments', '/down-payment',
+    '/invoices', '/invoice', '/disputes', '/dispute', '/scheduled', '/bulk',
+    '/transfer', '/transfers', '/splits', '/split', '/recurring', '/financing',
+    '/debit', '/books',
+  ];
+
+  function getRequiredApiRoles(method, apiPath) {
+    if (apiPath.startsWith('/payments/')) return ['OWNER', 'ADMIN'];
+    if (apiPath.startsWith('/paypal/')
+      || apiPath.startsWith('/org/ledger-keys/')
+      || apiPath.startsWith('/security/keys')) return ['OWNER'];
+    if (apiPath.startsWith('/agents/') && apiPath.includes('/keys/')) return ['OWNER'];
+    if (apiPath.includes('/decision') || apiPath.startsWith('/approvals/')) return decisionRoles;
+    if (categoryPrefixes.some((prefix) => apiPath === prefix || apiPath.startsWith(`${prefix}/`))) {
+      return method === 'GET' || method === 'HEAD' ? readRoles : createRoles;
+    }
+    if (personalMutationPrefixes.some((prefix) => apiPath.startsWith(prefix))) return readRoles;
+    if (method === 'GET' || method === 'HEAD') return readRoles;
+    return createRoles;
+  }
+
+  function apiSecurityMiddleware(req, res, next) {
+    const method = req.method.toUpperCase();
+    const apiPath = req.path;
+    const routeKey = `${method} ${apiPath}`;
+    const isWebhook = apiPath.startsWith('/webhooks/')
+      || apiPath.startsWith('/payments/webhooks/');
+    const isMockPaymentMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)
+      && apiPath.startsWith('/payments/');
+
+    if (publicApiRoutes.has(routeKey) || isWebhook || apiPath.startsWith('/agent/v1/')) {
+      return next();
+    }
+    if (isMockPaymentMutation && env.POL_MOCK_ENABLED === 0) {
+      return res.status(404).json({
+        error: { code: 'POL_MOCK_DISABLED', message: 'Mock payment mutations are not enabled.' },
+      });
+    }
+
+    requireSession(req, res, (sessionError) => {
+      if (sessionError) return next(sessionError);
+
+      void (async () => {
+        const session = req.session;
+        const user = session?.user_id
+          ? await findUserById(GLOBAL_ORG_ID, session.user_id)
+          : null;
+        if (!user || !session?.current_org_id) {
+          throw buildError('UNAUTHENTICATED', 'Authentication and an active organization are required.', 401);
+        }
+
+        const orgId = session.current_org_id;
+        const membership = await getMembership(orgId, user.id, orgId);
+        if (!membership) {
+          throw buildError('FORBIDDEN', 'Organization membership is required.', 403);
+        }
+        const orgResult = await query(
+          'SELECT id, slug, archived_at, frozen_at FROM organizations WHERE id = $1',
+          [orgId],
+        );
+        const org = orgResult.rows[0];
+        if (!org || org.archived_at) {
+          throw buildError('ORG_ARCHIVED', 'The active organization is unavailable or archived.', 403);
+        }
+
+        const judgeOrg = membership.is_judge ? await getCurrentOrg(orgId, user.id) : null;
+        const role = effectiveRole(membership, judgeOrg?.slug);
+        if (role === 'JUDGE' && env.NODE_ENV === 'production') {
+          throw buildError('FORBIDDEN', 'JUDGE access is disabled in production.', 403);
+        }
+        const allowedRoles = getRequiredApiRoles(method, apiPath);
+        const judgeReadOnly = role === 'JUDGE'
+          && env.NODE_ENV !== 'production'
+          && ['GET', 'HEAD'].includes(method);
+        if (!allowedRoles.includes(role) && !judgeReadOnly) {
+          throw buildError('FORBIDDEN', 'Insufficient role privileges.', 403);
+        }
+
+        const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
+        const isTransactionCreation = categoryPrefixes.some((prefix) => (
+          apiPath === prefix || apiPath.startsWith(`${prefix}/`)
+        )) && method !== 'GET' && !apiPath.includes('/decision');
+        const isDecision = apiPath.includes('/decision') || apiPath.startsWith('/approvals/');
+
+        if (isMutation
+          && categoryPrefixes.some((prefix) => apiPath === prefix || apiPath.startsWith(`${prefix}/`))
+          && env.UNIVERSAL_TX_ENABLED === 0) {
+          return res.status(404).json({
+            error: {
+              code: 'TRANSACTION_CATEGORIES_DISABLED',
+              message: 'Universal transaction category mutations are not enabled.',
+            },
+          });
+        }
+
+        if (isMutation && org.frozen_at && (isTransactionCreation || isDecision)) {
+          throw buildError('ORG_FROZEN', 'Frozen organizations cannot create or decide transactions.', 409);
+        }
+
+        req.user = user;
+        req.membership = membership;
+        req.role = role;
+        req.org = { id: orgId };
+
+        if (!isMutation) return next();
+        requireCsrf(req, res, next);
+      })().catch(next);
+    });
+  }
+
+  api.use(apiSecurityMiddleware);
 
   api.use('/agent/v1', agentAuth);
-  api.use('/trust', createTrustRouter({ requireSession, requireRole, requireCsrf }));
-  api.use(createIntentsRouter({ requireSession, requireRole, requireCsrf }));
-  api.use(createPactRouter({ requireSession, requireRole, requireCsrf }));
-  api.use(createOrganizationRouter({ requireSession, requireRole, requireCsrf }));
-  api.use(createMembersRouter({ requireSession, requireRole, requireCsrf }));
-  api.use(createTenantProofsRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('/trust', createTrustRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('', createIntentsRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('', createPactRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('', createOrganizationRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('', createMembersRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('', createTenantProofsRouter({ requireSession, requireRole, requireCsrf }));
   api.get(
     '/handshakes',
     requireSession,
@@ -677,17 +816,17 @@ export function createApp() {
     requireRole('OWNER', 'ADMIN', 'OPERATOR', 'APPROVER', 'VIEWER', 'JUDGE'),
     getTenantHandshakeHandler,
   );
-  api.use(createDipRouter({ requireSession, requireCsrf, agentAuth }));
-  api.use(createCplRouter({ requireSession, requireCsrf }));
-  api.use(createJplRouter({ requireSession, requireCsrf }));
-  api.use(createOpsRouter({ requireSession }));
-  api.use(createPaymentsRouter({ requireSession, requireCsrf }));
-  api.use(createAgentsRouter({ requireSession }));
-  api.use(createOrgRouter({ requireSession }));
-  api.use('/webhooks', webhooksRouter);
-  api.use(createDxRouter({ requireSession, requireCsrf }));
-  api.use(createSecurityRouter({ requireSession, requireRole, requireCsrf }));
-  api.use(createPersonalSettingsRouter({ requireSession, requireCsrf }));
+  mountApiRouter('', createDipRouter({ requireSession, requireCsrf, agentAuth }));
+  mountApiRouter('', createCplRouter({ requireSession, requireCsrf }));
+  mountApiRouter('', createJplRouter({ requireSession, requireCsrf }));
+  mountApiRouter('', createOpsRouter({ requireSession }));
+  mountApiRouter('', createPaymentsRouter({ requireSession, requireCsrf }));
+  mountApiRouter('', createAgentsRouter({ requireSession }));
+  mountApiRouter('', createOrgRouter({ requireSession }));
+  mountApiRouter('/webhooks', webhooksRouter);
+  mountApiRouter('', createDxRouter({ requireSession, requireCsrf }));
+  mountApiRouter('', createSecurityRouter({ requireSession, requireRole, requireCsrf }));
+  mountApiRouter('', createPersonalSettingsRouter({ requireSession, requireCsrf }));
 
   api.get('/developer/info', requireSession, (_req, res) => res.status(200).json({
     mcpUrl: `${env.PUBLIC_BASE_URL.replace(/\/$/, '')}/mcp`,
@@ -1977,45 +2116,9 @@ export function createApp() {
       const password = String(req.body?.password || '');
       let user = await findUserByEmail(GLOBAL_ORG_ID, email);
 
-      if (email === 'judge@jobenpay.io' && password === 'Password123!') {
-        const matches = user ? await verifyPassword(password, user.password_hash) : false;
-        if (!user || !matches) {
-          try {
-            const passwordHash = await hashPassword('Password123!');
-            const userRes = await pool.query(
-              `INSERT INTO users (email, password_hash, display_name, locale, email_verified_at, has_password)
-               VALUES ($1, $2, 'Devpost Judge (Principal Evaluator)', 'en', now(), true)
-               ON CONFLICT (email) DO UPDATE
-               SET password_hash = $2, email_verified_at = COALESCE(users.email_verified_at, now()),
-                   has_password = true, failed_login_count = 0, locked_until = NULL
-               RETURNING *`,
-              [email, passwordHash]
-            );
-            user = userRes.rows[0];
-
-            // Ensure judge organization & membership
-            const orgRes = await pool.query(
-              `INSERT INTO organizations (name, slug)
-               VALUES ('Apex Global Technologies Inc.', 'jobenpay-demo')
-               ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name
-               RETURNING id`
-            );
-            const judgeOrgId = orgRes.rows[0].id;
-            await pool.query(
-              `INSERT INTO memberships (org_id, user_id, role, is_judge)
-               VALUES ($1, $2, 'OWNER', true)
-               ON CONFLICT (org_id, user_id) DO UPDATE SET role = 'OWNER', is_judge = true`,
-              [judgeOrgId, user.id]
-            );
-
-            // Background trigger full demo data seed
-            import('../scripts/seed_judge.js').then(({ seedJudgeDemoData }) => {
-              seedJudgeDemoData().catch((e) => logger.warn({ err: e.message }, 'background seedJudgeDemoData'));
-            });
-          } catch (e) {
-            logger.error({ err: e.message }, 'Failed to auto-seed judge account');
-          }
-        }
+      const lockedUntil = user?.locked_until ? new Date(user.locked_until) : null;
+      if (lockedUntil && lockedUntil > new Date()) {
+        return res.status(200).json({ ok: false, message: 'Authentication failed.' });
       }
 
       const passwordMatches = user ? await verifyPassword(password, user.password_hash) : false;
@@ -2032,11 +2135,6 @@ export function createApp() {
         return res.status(200).json({ ok: false, message: 'Authentication failed.' });
       }
 
-      const lockedUntil = user.locked_until ? new Date(user.locked_until) : null;
-      if (lockedUntil && lockedUntil > new Date()) {
-        return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'Account locked.' });
-      }
-
       if (!user.email_verified_at) {
         return res.status(403).json({
           ok: false,
@@ -2048,6 +2146,20 @@ export function createApp() {
       await resetLoginFailure(GLOBAL_ORG_ID, user.id);
       const activeMembership = await findFirstMembership(GLOBAL_ORG_ID, user.id);
       const currentOrgId = activeMembership?.org_id || GLOBAL_ORG_ID;
+
+      if (user.totp_enabled) {
+        const csrfSecret = crypto.randomBytes(32).toString('hex');
+        const challenge = await createLoginChallenge(GLOBAL_ORG_ID, {
+          userId: user.id,
+          csrfSecret,
+        });
+        return res.status(200).json({
+          ok: false,
+          requiresTotp: true,
+          challengeId: challenge.challengeHash,
+          expiresAt: challenge.expires_at,
+        });
+      }
       const csrfSecret = crypto.randomBytes(32).toString('hex');
       const sessionInfo = await createSession(GLOBAL_ORG_ID, {
         userId: user.id,
@@ -2497,20 +2609,17 @@ export function createApp() {
           const user = await findUserById(GLOBAL_ORG_ID, session.user_id);
           if (user) {
             req.user = user;
-            req.org = { id: session.current_org_id || user.org_id || GLOBAL_ORG_ID };
+            const orgId = session.current_org_id || user.org_id;
+            if (orgId) req.org = { id: orgId };
           }
         }
       }
       if (!req.org && req.session?.current_org_id) {
         req.org = { id: req.session.current_org_id };
       }
-      if (!req.org) {
-        req.org = { id: GLOBAL_ORG_ID };
-      }
       next();
-    } catch {
-      if (!req.org) req.org = { id: GLOBAL_ORG_ID };
-      next();
+    } catch (error) {
+      next(error);
     }
   });
 
@@ -2538,7 +2647,8 @@ export function createApp() {
 
   app.use('/schemas', express.static(path.resolve(process.cwd(), 'public/schemas')));
   app.use('/vectors', express.static(path.resolve(process.cwd(), 'public/vectors')));
-  app.use(createPublicProtocolRouter());
+  const publicProtocolRouter = createPublicProtocolRouter();
+  app.use(publicProtocolRouter);
   app.get('/protocol', getProtocolHtml);
   app.get('/proof/:proof_id', getProofHandler);
   app.use('/api/v1', api);
@@ -2599,6 +2709,24 @@ export function createApp() {
     }
     errorHandler(err, req, res, next);
   });
+
+  app.locals.securityRouteInventory = {
+    topLevelMounts: [
+      { prefix: '', router: healthRouter },
+      { prefix: '/webhooks', router: webhooksRouter },
+      { prefix: '', router: publicProtocolRouter },
+      { prefix: '/api/v1', router: api },
+    ],
+    apiRouterMounts,
+    apiMiddlewareScopes: [
+      { prefix: '', middleware: [apiSecurityMiddleware] },
+      { prefix: '/agent/v1', middleware: [agentAuth] },
+    ],
+    apiRolePolicy: getRequiredApiRoles,
+    categoryDispatchers: [
+      { prefix: '/api/v1', mounts: [...categoryRouterMap.entries()] },
+    ],
+  };
 
   return app;
 }

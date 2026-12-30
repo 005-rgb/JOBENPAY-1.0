@@ -32,7 +32,7 @@ function encrypted(orgId, field, plaintext) {
 }
 
 function createPaypal(orgId, db) {
-  return paypalFor(orgId, { db, encryptionKey });
+  return paypalFor(orgId, { db, encryptionKey, environment: 'SANDBOX' });
 }
 
 async function insertApprovedRequest(db, {
@@ -70,7 +70,7 @@ async function execute(db, orgId, requestId, paypal) {
   return executeRequest({
     type: 'execute_request',
     attempts: 1,
-    payload: { orgId, requestId },
+    payload: { orgId, requestId, environment: 'SANDBOX' },
   }, {
     db,
     encryptionKey,
@@ -180,7 +180,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: missingKeyRequestId },
+      payload: { orgId, requestId: missingKeyRequestId, environment: 'SANDBOX' },
     }, { db, encryptionKey: null, paypalFor: () => paypal });
     const missingKey = await db.query(
       'SELECT status, reason_codes FROM payment_requests WHERE org_id = $1 AND id = $2',
@@ -244,7 +244,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: freezeDuringPrepareId },
+      payload: { orgId, requestId: freezeDuringPrepareId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -265,7 +265,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: rejectedProviderRequestId },
+      payload: { orgId, requestId: rejectedProviderRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -290,7 +290,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: duplicateBatchRequestId },
+      payload: { orgId, requestId: duplicateBatchRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -327,7 +327,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await assert.rejects(() => executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: malformedResponseRequestId },
+      payload: { orgId, requestId: malformedResponseRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -336,7 +336,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 2,
-      payload: { orgId, requestId: malformedResponseRequestId },
+      payload: { orgId, requestId: malformedResponseRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -446,7 +446,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
       [orgId, polledRequestId],
     );
     await reconcileRequest({
-      payload: { orgId, requestId: polledRequestId, pollAttempt: 0 },
+      payload: { orgId, requestId: polledRequestId, pollAttempt: 0, environment: 'SANDBOX' },
     }, {
       db,
       paypalFor: () => paypal,
@@ -562,7 +562,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
       await executeRequest({
         type: 'execute_request',
         attempts: 2,
-        payload: { orgId, requestId },
+        payload: { orgId, requestId, environment: 'SANDBOX' },
       }, {
         db,
         encryptionKey,
@@ -656,7 +656,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     const pollLimitRequestId = await insertApprovedRequest(db, { orgId, agentId, payeeId });
     await execute(db, orgId, pollLimitRequestId, paypal);
     await reconcileRequest({
-      payload: { orgId, requestId: pollLimitRequestId, pollAttempt: 9 },
+      payload: { orgId, requestId: pollLimitRequestId, pollAttempt: 9, environment: 'SANDBOX' },
     }, {
       db,
       paypalFor: () => ({
@@ -713,7 +713,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
       await assert.rejects(() => executeRequest({
         type: 'execute_request',
         attempts: attempt,
-        payload: { orgId, requestId: rateLimitedRequestId },
+        payload: { orgId, requestId: rateLimitedRequestId, environment: 'SANDBOX' },
       }, {
         db,
         encryptionKey,
@@ -756,7 +756,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await assert.rejects(() => executeRequest({
       type: 'execute_request',
       attempts: 5,
-      payload: { orgId, requestId: uncertainRequestId },
+      payload: { orgId, requestId: uncertainRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -921,7 +921,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await assert.rejects(() => executeRequest({
       type: 'execute_request',
       attempts: 6,
-      payload: { orgId, requestId: expiredRetryRequestId },
+      payload: { orgId, requestId: expiredRetryRequestId, environment: 'SANDBOX' },
     }, { db, encryptionKey, paypalFor: () => paypal }), (error) => (
       error.code === 'UNCERTAIN_NEEDS_MANUAL_CHECK'
     ));
@@ -937,7 +937,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await assert.rejects(() => executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: unavailableCredentialsRequestId },
+      payload: { orgId, requestId: unavailableCredentialsRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -950,7 +950,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 5,
-      payload: { orgId, requestId: unavailableCredentialsRequestId },
+      payload: { orgId, requestId: unavailableCredentialsRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -991,7 +991,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: invalidDuplicateLinkRequestId },
+      payload: { orgId, requestId: invalidDuplicateLinkRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -1029,14 +1029,14 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await assert.rejects(() => executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: sentCredentialFailureRequestId },
+      payload: { orgId, requestId: sentCredentialFailureRequestId, environment: 'SANDBOX' },
     }, { db, encryptionKey, paypalFor: () => sentCredentialFailurePaypal }), (error) => (
       error.code === 'PAYPAL_NETWORK_ERROR'
     ));
     await assert.rejects(() => executeRequest({
       type: 'execute_request',
       attempts: 5,
-      payload: { orgId, requestId: sentCredentialFailureRequestId },
+      payload: { orgId, requestId: sentCredentialFailureRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,
@@ -1086,7 +1086,7 @@ test('execute_request is idempotent across lost responses and concurrent workers
     await executeRequest({
       type: 'execute_request',
       attempts: 1,
-      payload: { orgId, requestId: sparseResponseRequestId },
+      payload: { orgId, requestId: sparseResponseRequestId, environment: 'SANDBOX' },
     }, {
       db,
       encryptionKey,

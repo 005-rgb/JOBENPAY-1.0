@@ -8,6 +8,7 @@ import { findUserSessions, deleteUserOtherSessions } from '../repositories/sessi
 import { appendAudit } from '../repositories/audit.js';
 import { verifyGoogleIdToken } from '../auth/google.js';
 import { env } from '../config.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 const GLOBAL_ORG_ID = '00000000-0000-4000-8000-000000000001';
 
@@ -30,7 +31,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
        LEFT JOIN organizations o ON o.id = $2
        WHERE u.id = $1
        LIMIT 1`,
-      [userId, currentOrgId || GLOBAL_ORG_ID],
+      [userId, currentOrgId],
     );
     return rows[0] || null;
   }
@@ -128,7 +129,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
       }
 
       await appendAudit({
-        orgId: req.session.current_org_id || GLOBAL_ORG_ID,
+        orgId: requireOrgId(req),
         actorId: req.session.user_id,
         action: 'PROFILE_UPDATED',
         details: { displayName: updated.display_name, jobTitle: updated.job_title },
@@ -273,7 +274,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
         : (google_credential ? 'PASSWORD_RESET_VIA_GOOGLE' : 'PASSWORD_CHANGED');
 
       await appendAudit({
-        orgId: req.session.current_org_id || GLOBAL_ORG_ID,
+        orgId: requireOrgId(req),
         actorId: req.session.user_id,
         action,
         details: { method: !user.has_password ? 'initial_setup' : (google_credential ? 'google_reauth' : 'change') },
@@ -377,7 +378,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
       await query(`UPDATE users SET totp_enabled = true WHERE id = $1`, [user.id]);
 
       await appendAudit({
-        orgId: req.session.current_org_id || GLOBAL_ORG_ID,
+        orgId: requireOrgId(req),
         actorId: req.session.user_id,
         action: '2FA_ENABLED',
         details: { method: 'totp' },
@@ -402,7 +403,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
       );
 
       await appendAudit({
-        orgId: req.session.current_org_id || GLOBAL_ORG_ID,
+        orgId: requireOrgId(req),
         actorId: req.session.user_id,
         action: '2FA_DISABLED',
         details: {},
@@ -448,7 +449,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
       const count = await deleteUserOtherSessions(GLOBAL_ORG_ID, req.session.user_id, req.session.id);
 
       await appendAudit({
-        orgId: req.session.current_org_id || GLOBAL_ORG_ID,
+        orgId: requireOrgId(req),
         actorId: req.session.user_id,
         action: 'SESSIONS_REVOKED',
         details: { count },
@@ -502,7 +503,7 @@ export function createPersonalSettingsRouter({ requireSession, requireCsrf }) {
       );
 
       await appendAudit({
-        orgId: req.session.current_org_id || GLOBAL_ORG_ID,
+        orgId: requireOrgId(req),
         actorId: req.session.user_id,
         action: 'NOTIFICATIONS_UPDATED',
         details: updatedPrefs,

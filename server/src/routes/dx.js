@@ -5,17 +5,13 @@ import pool from '../db/pool.js';
 import { AppError } from '../lib/errors.js';
 import { logger } from '../lib/logger.js';
 import { withTx } from '../db/tx.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 /**
  * Resolve organization ID from request.
  */
 function resolveOrgId(req) {
-  return (
-    req.session?.current_org_id ||
-    req.headers?.['x-org-id'] ||
-    req.get?.('x-org-id') ||
-    '00000000-0000-4000-8000-000000000001'
-  );
+  return requireOrgId(req);
 }
 
 /**

@@ -1,0 +1,6040 @@
+[
+  {
+    "id": "DELETE /api/v1/documents/:id [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/documents/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/me/sessions [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/me/sessions",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/members/:id [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/members/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/members/invitations/:id [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/members/invitations/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/payments/vault/:pmId [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/payments/vault/:pmId",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/paypal/connection [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/paypal/connection",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "handleDeletePaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/paypal/credentials [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/paypal/credentials",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "handleDeletePaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/proofs/:proof_id [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/proofs/:proof_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "revokeProofHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "DELETE /api/v1/users/sessions [express] [registration 1]",
+    "method": "DELETE",
+    "path": "/api/v1/users/sessions",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /{*path} [express] [registration 1]",
+    "method": "GET",
+    "path": "/{*path}",
+    "source": "express",
+    "handlers": [
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /agent/v1/ping [express] [registration 1]",
+    "method": "GET",
+    "path": "/agent/v1/ping",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/handshakes [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/handshakes",
+    "source": "express",
+    "handlers": [
+      "requireSession",
+      "requireRoleMiddleware",
+      "listHandshakesHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /api/v1/admin/evidence/:requestId [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/admin/evidence/:requestId",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "JUDGE",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/admin/queue [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/admin/queue",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "JUDGE",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/admin/real-preflight [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/admin/real-preflight",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "JUDGE",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/agent/v1/budget [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/agent/v1/budget",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/agent/v1/requests/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/agent/v1/requests/:id",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/agents [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/agents",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE",
+      "APPROVER",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/agents/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/agents/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE",
+      "APPROVER",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/approvals [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/approvals",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/approvals/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/approvals/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/audit [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/audit",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/audit [express] [registration 2]",
+    "method": "GET",
+    "path": "/api/v1/audit",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/auth/config [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/auth/config",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/auth/me [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/books [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/books",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/books/books [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/books/books",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/bulk [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/bulk",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/bulk/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/bulk/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/cpl/snapshots [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/cpl/snapshots",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/dashboard/summary [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/dashboard/summary",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/debit [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/debit",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/debit/:intentId [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/debit/:intentId",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/developer/info [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/developer/info",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/developer/integration-docs [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/developer/integration-docs",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/dispute [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/dispute",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/dispute/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/dispute/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/disputes [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/disputes",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/disputes/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/disputes/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/documents [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/documents",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/documents/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/documents/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/documents/:id/file [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/documents/:id/file",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/down-payment [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/down-payment",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/down-payment/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/down-payment/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/down-payments [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/down-payments",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/down-payments/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/down-payments/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/financing [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/financing",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/financing/:intentId [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/financing/:intentId",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshake [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/handshake",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "listHandshakesHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshake/:handshake_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/handshake/:handshake_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "getTenantHandshakeHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshakes [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/handshakes",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "listHandshakesHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshakes [express] [registration 2]",
+    "method": "GET",
+    "path": "/api/v1/handshakes",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "listHandshakesHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshakes [express] [registration 3]",
+    "method": "GET",
+    "path": "/api/v1/handshakes",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "listHandshakesHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshakes/:handshake_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/handshakes/:handshake_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "getTenantHandshakeHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/handshakes/:handshake_id [express] [registration 2]",
+    "method": "GET",
+    "path": "/api/v1/handshakes/:handshake_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "getTenantHandshakeHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/intents [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/intents",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "listIntentsHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/intents/:intent_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/intents/:intent_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "getIntentHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/invoice [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/invoice",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/invoice/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/invoice/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/invoices [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/invoices",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/invoices/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/invoices/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/jpl/vectors [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/jpl/vectors",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ledger [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ledger",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ledger/export [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ledger/export",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ledger/verify [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ledger/verify",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/mandates [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/mandates",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/mandates/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/mandates/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/mandates/:id/budget [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/mandates/:id/budget",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/me/profile [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/me/profile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/me/sessions [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/me/sessions",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/members [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/members",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/members/invitations [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/members/invitations",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/notifications [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/notifications",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/circuit-breakers [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/circuit-breakers",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/entities [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/entities",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/escrow/:escrow_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/escrow/:escrow_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/fail-closed-matrix [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/fail-closed-matrix",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/slo [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/slo",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/slo/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/slo/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/state-machines [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/state-machines",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/ops/tenants/:org_id/metrics [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/ops/tenants/:org_id/metrics",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/org [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/org",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/org/profile [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/org/profile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/pact/contracts/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/pact/contracts/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "getContractHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/partial [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/partial",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/partial/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/partial/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/partials [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/partials",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/partials/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/partials/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payees [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payees",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payees/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payees/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payments/gateways [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payments/gateways",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payments/stats [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payments/stats",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payments/transactions [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payments/transactions",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payments/transactions/:txId [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payments/transactions/:txId",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payments/vault [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payments/vault",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payments/webhooks [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payments/webhooks",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payout [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payout",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payout/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payout/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payouts [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payouts",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/payouts/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/payouts/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/paypal/connection [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/paypal/connection",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "handleGetPaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/paypal/credentials [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/paypal/credentials",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "handleGetPaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/proofs [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/proofs",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "listProofsHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER",
+      "VIEWER",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/recurring [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/recurring",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/recurring/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/recurring/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/refund [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/refund",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/refund/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/refund/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/refunds [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/refunds",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/refunds/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/refunds/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/requests [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/requests",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/requests/:id [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/requests/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/requests/:id/dip [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/requests/:id/dip",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "getDipHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/requests/:id/replay [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/requests/:id/replay",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/requests/:id/snapshot [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/requests/:id/snapshot",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/sale [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/sale",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/sale/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/sale/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/sales [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/sales",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/sales/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/sales/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/scheduled [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/scheduled",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/security/events [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/security/events",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/security/keys [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/security/keys",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/security/pqc/status [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/security/pqc/status",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/security/supply-chain/:artifact [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/security/supply-chain/:artifact",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/security/supply-chain/attestations [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/security/supply-chain/attestations",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "VIEWER",
+      "OPERATOR",
+      "APPROVER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/simulator/scenarios [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/simulator/scenarios",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE",
+      "APPROVER",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/split [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/split",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/split/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/split/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/splits [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/splits",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/splits/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/splits/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transactions [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transactions",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transactions/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transactions/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transactions/:id/sar [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transactions/:id/sar",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transfer [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transfer",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transfer/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transfer/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transfers [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transfers",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/transfers/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/transfers/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/trust/vlei/status [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/trust/vlei/status",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "getVleiStatusHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/users/profile [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/users/profile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/users/sessions [express] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/users/sessions",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/void [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/void",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/void/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/void/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/voids [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/voids",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /api/v1/voids/:id [category-dispatcher] [registration 1]",
+    "method": "GET",
+    "path": "/api/v1/voids/:id",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "GET /healthz [express] [registration 1]",
+    "method": "GET",
+    "path": "/healthz",
+    "source": "express",
+    "handlers": [
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /proof/:proof_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/proof/:proof_id",
+    "source": "express",
+    "handlers": [
+      "getProofHandler"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /protocol [express] [registration 1]",
+    "method": "GET",
+    "path": "/protocol",
+    "source": "express",
+    "handlers": [
+      "getProtocolHtml"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /readyz [express] [registration 1]",
+    "method": "GET",
+    "path": "/readyz",
+    "source": "express",
+    "handlers": [
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /startupz [express] [registration 1]",
+    "method": "GET",
+    "path": "/startupz",
+    "source": "express",
+    "handlers": [
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /v1/handshake/:handshake_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/v1/handshake/:handshake_id",
+    "source": "express",
+    "handlers": [
+      "getHandshake"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /v1/protocol/conformance/vectors [express] [registration 1]",
+    "method": "GET",
+    "path": "/v1/protocol/conformance/vectors",
+    "source": "express",
+    "handlers": [
+      "getConformanceVectorsHandler"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /v1/protocol/versions [express] [registration 1]",
+    "method": "GET",
+    "path": "/v1/protocol/versions",
+    "source": "express",
+    "handlers": [
+      "getProtocolVersionsHandler"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /v1/revocations [express] [registration 1]",
+    "method": "GET",
+    "path": "/v1/revocations",
+    "source": "express",
+    "handlers": [
+      "getRevocations"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "GET /v1/verify/receipt/:sar_id [express] [registration 1]",
+    "method": "GET",
+    "path": "/v1/verify/receipt/:sar_id",
+    "source": "express",
+    "handlers": [
+      "getVerifyReceipt"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "NOT_REQUIRED",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "PATCH /api/v1/agents/:id [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/agents/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/me/notifications [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/me/notifications",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/me/profile [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/me/profile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/members/:id/role [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/members/:id/role",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/org/profile [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/org/profile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/payees/:id [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/payees/:id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/users/notifications [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/users/notifications",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PATCH /api/v1/users/profile [express] [registration 1]",
+    "method": "PATCH",
+    "path": "/api/v1/users/profile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /agent/v1/requests [express] [registration 1]",
+    "method": "POST",
+    "path": "/agent/v1/requests",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /agent/v1/transactions [express] [registration 1]",
+    "method": "POST",
+    "path": "/agent/v1/transactions",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "handleAgentTransaction"
+    ],
+    "access": "AGENT",
+    "roleGuards": [],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/admin/demo-reset [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/admin/demo-reset",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "JUDGE",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/admin/real-preflight/setup [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/admin/real-preflight/setup",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "JUDGE",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agent/v1/dispute-accept-requests [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agent/v1/dispute-accept-requests",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agent/v1/documents [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agent/v1/documents",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agent/v1/payout-requests [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agent/v1/payout-requests",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agent/v1/refund-requests [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agent/v1/refund-requests",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "AGENT",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agent/v1/transactions [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agent/v1/transactions",
+    "source": "express",
+    "handlers": [
+      "agentAuthMiddleware",
+      "apiSecurityMiddleware",
+      "agentAuthMiddleware",
+      "handleAgentTransaction"
+    ],
+    "access": "AGENT",
+    "roleGuards": [],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agents [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agents",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agents/:agent_id/keys/rotate [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agents/:agent_id/keys/rotate",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agents/:id/keys [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agents/:id/keys",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agents/:id/keys/:keyId/revoke [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agents/:id/keys/:keyId/revoke",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "requireStepUpMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/agents/:id/keys/rotate [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/agents/:id/keys/rotate",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/approvals/:id/decision [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/approvals/:id/decision",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/google [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/google",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireJsonBody",
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/login [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/logout [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/password [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/password",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/register [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireJsonBody",
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/resend-verification [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/resend-verification",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireJsonBody",
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/set-password [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/set-password",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/step-up [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/step-up",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/totp/verify [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/totp/verify",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireJsonBody",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/auth/verify-email [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/auth/verify-email",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireJsonBody",
+      "<anonymous>"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/bulk [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/bulk",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/debit [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/debit",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/debit/authorizations [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/debit/authorizations",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/debit/authorizations/:authId/revoke [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/debit/authorizations/:authId/revoke",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/debug/time-travel/:live_tx_id [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/debug/time-travel/:live_tx_id",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/dispute [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/dispute",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/disputes [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/disputes",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/documents [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/documents",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/down-payment [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/down-payment",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/down-payment/:id/settle [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/down-payment/:id/settle",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/down-payments [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/down-payments",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/down-payments/:id/settle [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/down-payments/:id/settle",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/feedback [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/feedback",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/financing [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/financing",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/financing/:intentId/repay [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/financing/:intentId/repay",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/intents [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/intents",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postIntent"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/intents/:intent_id/revoke [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/intents/:intent_id/revoke",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postRevokeIntent"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/invoice [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/invoice",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/invoice/:id/pay [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/invoice/:id/pay",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/invoice/:id/send [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/invoice/:id/send",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/invoices [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/invoices",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/invoices/:id/pay [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/invoices/:id/pay",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/invoices/:id/send [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/invoices/:id/send",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/jpl/compile [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/jpl/compile",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/jpl/evaluate [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/jpl/evaluate",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/jpl/verify [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/jpl/verify",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/mandates [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/mandates",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/mandates/:id/activate [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/mandates/:id/activate",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/mandates/:id/revoke [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/mandates/:id/revoke",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/mandates/:id/suspend [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/mandates/:id/suspend",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/mandates/:id/versions [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/mandates/:id/versions",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/mandates/draft-from-text [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/mandates/draft-from-text",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/me/2fa/disable [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/me/2fa/disable",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/me/2fa/setup [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/me/2fa/setup",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/me/2fa/verify [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/me/2fa/verify",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/me/password [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/me/password",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/members/invite [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/members/invite",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/notifications/:id/read [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/notifications/:id/read",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/ops/entities [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/ops/entities",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/ops/escrow [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/ops/escrow",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/org/freeze [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/org/freeze",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/org/ledger-keys/rotate [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/org/ledger-keys/rotate",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/org/logo [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/org/logo",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/org/unfreeze [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/org/unfreeze",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/pact/contracts [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/pact/contracts",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postContract"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/pact/contracts/:id/deliver [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/pact/contracts/:id/deliver",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postDeliver"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/pact/contracts/:id/dispute [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/pact/contracts/:id/dispute",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postDispute"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/pact/contracts/:id/fund [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/pact/contracts/:id/fund",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postFund"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/pact/contracts/:id/settle [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/pact/contracts/:id/settle",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postSettle"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/pact/contracts/:id/verify [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/pact/contracts/:id/verify",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "postVerify"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/partial [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/partial",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/partials [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/partials",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payees [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payees",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payees/:id/trust [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payees/:id/trust",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payments/:txId/capture [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payments/:txId/capture",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payments/:txId/refund [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payments/:txId/refund",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payments/execute [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payments/execute",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payments/vault [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payments/vault",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payments/vault/:pmId/default [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payments/vault/:pmId/default",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payments/webhooks/:gateway [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payments/webhooks/:gateway",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payout [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payout",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/payouts [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/payouts",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/paypal/connection/test [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/paypal/connection/test",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "handleTestPaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/paypal/credentials/test [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/paypal/credentials/test",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "handleTestPaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/proofs [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/proofs",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "createProofHandler"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "APPROVER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/recurring [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/recurring",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/refund [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/refund",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/refunds [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/refunds",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/requests/:id/cancel [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/requests/:id/cancel",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/requests/:id/replay [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/requests/:id/replay",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/sale [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/sale",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/sales [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/sales",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/sandbox/seed [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/sandbox/seed",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/scheduled [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/scheduled",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/scheduled/:id/cancel [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/scheduled/:id/cancel",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/security/agents/:id/behavior-check [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/security/agents/:id/behavior-check",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/security/keys/rotate [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/security/keys/rotate",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/security/supply-chain/attest [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/security/supply-chain/attest",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/simulator/reset-budget [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/simulator/reset-budget",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "JUDGE",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/simulator/run [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/simulator/run",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR",
+      "JUDGE"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/split [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/split",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/splits [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/splits",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/transactions [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/transactions",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/transactions/:id/decision [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/transactions/:id/decision",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/transfer [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/transfer",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/transfers [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/transfers",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/trust/vlei/link [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/trust/vlei/link",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "postVleiLink"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/users/password [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/users/password",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "APPROVER",
+      "OPERATOR",
+      "VIEWER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/verify/batch [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/verify/batch",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "postVerifyBatch"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/verify/receipt [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/verify/receipt",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "postVerifyReceipt"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "NONE",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/void [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/void",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/voids [category-dispatcher] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/voids",
+    "source": "category-dispatcher",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "<anonymous>"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER",
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "POST /api/v1/webhooks/live/paypal [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/webhooks/live/paypal",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_LIVE_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /api/v1/webhooks/live/paypal/:webhookToken [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/webhooks/live/paypal/:webhookToken",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_LIVE_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /api/v1/webhooks/sbx/paypal [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/webhooks/sbx/paypal",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_SANDBOX_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /api/v1/webhooks/sbx/paypal/:webhookToken [express] [registration 1]",
+    "method": "POST",
+    "path": "/api/v1/webhooks/sbx/paypal/:webhookToken",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "ENFORCED",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_SANDBOX_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /mcp [express] [registration 1]",
+    "method": "POST",
+    "path": "/mcp",
+    "source": "express",
+    "handlers": [
+      "mcpOriginGuard",
+      "agentAuthMiddleware",
+      "handleMcpRequest"
+    ],
+    "access": "AGENT",
+    "roleGuards": [],
+    "csrf": "AGENT_AUTH",
+    "orgIdSource": "API_KEY_DATABASE_RECORD (verify req.agent propagation)",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /v1/handshake/:handshake_id/respond [express] [registration 1]",
+    "method": "POST",
+    "path": "/v1/handshake/:handshake_id/respond",
+    "source": "express",
+    "handlers": [
+      "postHandshakeRespond"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /v1/handshake/initiate [express] [registration 1]",
+    "method": "POST",
+    "path": "/v1/handshake/initiate",
+    "source": "express",
+    "handlers": [
+      "postHandshakeInitiate"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /v1/revocations/subscribe [express] [registration 1]",
+    "method": "POST",
+    "path": "/v1/revocations/subscribe",
+    "source": "express",
+    "handlers": [
+      "postRevocationSubscribe"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /v1/verify/batch [express] [registration 1]",
+    "method": "POST",
+    "path": "/v1/verify/batch",
+    "source": "express",
+    "handlers": [
+      "postVerifyBatch"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /v1/verify/receipt [express] [registration 1]",
+    "method": "POST",
+    "path": "/v1/verify/receipt",
+    "source": "express",
+    "handlers": [
+      "postVerifyReceipt"
+    ],
+    "access": "PUBLIC",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "NONE",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /webhooks/live/paypal [express] [registration 1]",
+    "method": "POST",
+    "path": "/webhooks/live/paypal",
+    "source": "express",
+    "handlers": [
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_LIVE_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /webhooks/live/paypal/:webhookToken [express] [registration 1]",
+    "method": "POST",
+    "path": "/webhooks/live/paypal/:webhookToken",
+    "source": "express",
+    "handlers": [
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_LIVE_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /webhooks/payments/:gateway [express] [registration 1]",
+    "method": "POST",
+    "path": "/webhooks/payments/:gateway",
+    "source": "express",
+    "handlers": [
+      "<anonymous>"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /webhooks/paypal/:webhookToken [express] [registration 1]",
+    "method": "POST",
+    "path": "/webhooks/paypal/:webhookToken",
+    "source": "express",
+    "handlers": [
+      "<anonymous>"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "NOT_OPERATIONAL_OR_GLOBAL_DEFAULT"
+  },
+  {
+    "id": "POST /webhooks/sbx/paypal [express] [registration 1]",
+    "method": "POST",
+    "path": "/webhooks/sbx/paypal",
+    "source": "express",
+    "handlers": [
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_SANDBOX_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "POST /webhooks/sbx/paypal/:webhookToken [express] [registration 1]",
+    "method": "POST",
+    "path": "/webhooks/sbx/paypal/:webhookToken",
+    "source": "express",
+    "handlers": [
+      "paypalWebhookHandler"
+    ],
+    "access": "WEBHOOK",
+    "roleGuards": [],
+    "csrf": "PUBLIC_OR_WEBHOOK_REVIEW",
+    "orgIdSource": "WEBHOOK_HANDLER_REVIEW_REQUIRED",
+    "environmentSource": "FIXED_SANDBOX_WEBHOOK_ROUTE"
+  },
+  {
+    "id": "PUT /api/v1/paypal/connection [express] [registration 1]",
+    "method": "PUT",
+    "path": "/api/v1/paypal/connection",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "handlePutPaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  },
+  {
+    "id": "PUT /api/v1/paypal/credentials [express] [registration 1]",
+    "method": "PUT",
+    "path": "/api/v1/paypal/credentials",
+    "source": "express",
+    "handlers": [
+      "apiSecurityMiddleware",
+      "requireSession",
+      "requireCsrf",
+      "requireRoleMiddleware",
+      "handlePutPaypalCredentials"
+    ],
+    "access": "SESSION",
+    "roleGuards": [
+      "OWNER"
+    ],
+    "csrf": "ENFORCED",
+    "orgIdSource": "SESSION.current_org_id (verify handler use)",
+    "environmentSource": "ENVIRONMENT_MIDDLEWARE (header/query/default behavior needs review)"
+  }
+]

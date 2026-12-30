@@ -5,12 +5,13 @@
 
 import express from 'express';
 import { verifyJournal } from '../domain/journal.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 const router = express.Router();
 
 router.get(['/', '/books'], async (req, res, next) => {
   try {
-    const orgId = req.org?.id ?? req.query.orgId ?? req.session?.current_org_id ?? '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
 
     const proof = await verifyJournal(orgId);
     return res.json({

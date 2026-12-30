@@ -41,7 +41,7 @@ test('PayPal client caches OAuth, keeps credentials out of errors, retries trans
   clearPaypalTokenCache(orgId);
 
   try {
-    const paypal = await paypalFor(orgId, { db: credentialsDb(), encryptionKey });
+    const paypal = await paypalFor(orgId, { db: credentialsDb(), encryptionKey, environment: 'SANDBOX' });
     fake.setTransientFailures('/v1/payments/payouts', 503, 1);
     const first = await paypal.request('POST', '/v1/payments/payouts', {
       body: {
@@ -83,7 +83,7 @@ test('PayPal client caches OAuth, keeps credentials out of errors, retries trans
     fake.setOauthStatus(401);
     clearPaypalTokenCache(orgId);
     await assert.rejects(
-      () => paypalFor(orgId, { db: credentialsDb(), encryptionKey }).then((client) => client.testConnection()),
+      () => paypalFor(orgId, { db: credentialsDb(), encryptionKey, environment: 'SANDBOX' }).then((client) => client.testConnection()),
       (error) => {
         assert.equal(error.code, 'PAYPAL_AUTH_FAILED');
         const serialized = JSON.stringify(error.details);
@@ -117,7 +117,7 @@ test('PayPal request paths cannot escape the configured API origin', async () =>
   clearPaypalTokenCache(orgId);
 
   try {
-    const paypal = await paypalFor(orgId, { db: credentialsDb(), encryptionKey });
+    const paypal = await paypalFor(orgId, { db: credentialsDb(), encryptionKey, environment: 'SANDBOX' });
     await assert.rejects(() => paypal.request('GET', '//attacker.invalid/steal'), /must be an absolute path/);
   } finally {
     clearPaypalTokenCache(orgId);
@@ -149,7 +149,7 @@ test('PayPal API override is ignored outside test mode', async () => {
   clearPaypalTokenCache(orgId);
 
   try {
-    const paypal = await paypalFor(orgId, { db: credentialsDb(), encryptionKey });
+    const paypal = await paypalFor(orgId, { db: credentialsDb(), encryptionKey, environment: 'SANDBOX' });
     await paypal.testConnection();
     assert.equal(requestedUrl.origin, new URL(PAYPAL_API_BASE).origin);
   } finally {

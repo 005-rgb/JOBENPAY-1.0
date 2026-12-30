@@ -530,7 +530,7 @@ export default function LandingPage() {
           </div>
 
           <div className={styles.footerDisclaimer}>
-            JOBENPAY is not a PayPal product. Connected to PayPal Sandbox only. Built for PayPal AI Hackathon 2026.
+            JOBENPAY is an independent product and is not affiliated with PayPal. PayPal connectivity currently uses Sandbox.
           </div>
         </div>
       </footer>

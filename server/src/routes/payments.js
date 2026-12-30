@@ -13,7 +13,6 @@ import {
   capturePaymentHandler,
   refundPaymentHandler,
   listWebhooksHandler,
-  postWebhookHandler,
 } from '../controllers/payment_controller.js';
 
 /**
@@ -51,7 +50,6 @@ export function createPaymentsRouter({ requireSession, requireCsrf } = {}) {
 
   // Inbound Webhooks & Dedup Log
   router.get('/payments/webhooks', sessionAuth, (req, res, next) => listWebhooksHandler(req, res, next));
-  router.post('/payments/webhooks/:gateway', (req, res, next) => postWebhookHandler(req, res, next));
 
   return router;
 }

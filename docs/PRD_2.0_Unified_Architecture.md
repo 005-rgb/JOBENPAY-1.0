@@ -33,7 +33,7 @@ Audit PRD 1.2–1.8 menemukan **47 kelemahan** dalam 6 kategori:
 | Kontradiksi antar-PRD | 8 | AI builder bingung mana yang harus diimplementasikan |
 | Asumsi tidak terbukti | 12 | Implementasi gagal di production |
 | Celah keamanan | 9 | Risiko kehilangan dana |
-| Kompleksitas eksekusi | 7 | Tidak dapat diselesaikan dalam hackathon |
+| Kompleksitas eksekusi | 7 | Memerlukan implementasi bertahap dan validasi lintas modul |
 | Ketergantungan eksternal | 6 | Single point of failure |
 | Ambiguitas spesifikasi | 5 | Implementasi tidak konsisten |
 

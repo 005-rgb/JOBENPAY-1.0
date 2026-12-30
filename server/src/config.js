@@ -46,6 +46,9 @@ const envSchema = z.object({
   AI_PRICE_OUT_PER_MTOK: z.coerce.number().finite().nonnegative().default(0),
   UPLOAD_DIR: z.string().trim().min(1).optional(),
   REGISTRATION_ENABLED: z.coerce.number().int().min(0).max(1).default(0),
+  UNIVERSAL_TX_ENABLED: z.coerce.number().int().min(0).max(1).default(0),
+  POL_MOCK_ENABLED: z.coerce.number().int().min(0).max(1).default(0),
+  LIVE_EXECUTION_ENABLED: z.coerce.number().int().min(0).max(1).default(0),
   SIGNUP_DAILY_LIMIT: z.coerce.number().int().positive().default(50),
   SMTP_HOST: z.string().trim().optional(),
   SMTP_PORT: z.coerce.number().int().positive().optional(),
@@ -55,7 +58,11 @@ const envSchema = z.object({
   SMTP_TLS_SERVERNAME: z.string().trim().optional(),
   GOOGLE_CLIENT_ID: z.string().trim().optional(),
   GOOGLE_CLIENT_SECRET: z.string().trim().optional(),
+  PAYPAL_WEBHOOK_SECRET_SANDBOX: z.string().trim().min(32).optional(),
+  PAYPAL_WEBHOOK_SECRET_LIVE: z.string().trim().min(32).optional(),
+  PAYPAL_WEBHOOK_SECRET: z.string().trim().min(32).optional(),
   WORKER_ENABLED: z.coerce.number().int().min(0).max(1).default(0),
+  TRUST_PROXY: z.coerce.number().int().min(0).max(1).default(0),
   JOBENPAY_ENC_KEY: optionalBase64Key(32),
   JOBENPAY_LEDGER_SIGNING_KEY: ledgerPrivateKey,
   JOBENPAY_LEDGER_OLD_PUBLIC_KEYS: z.string().optional(),
@@ -63,6 +70,9 @@ const envSchema = z.object({
 });
 
 export const env = envSchema.parse(process.env);
+if (env.NODE_ENV === 'production' && env.POL_MOCK_ENABLED === 1) {
+  throw new Error('POL_MOCK_ENABLED cannot be enabled in production.');
+}
 if (process.env.PAYPAL_API_BASE && process.env.PAYPAL_API_BASE !== PAYPAL_API_BASE) {
   throw new Error('PAYPAL_API_BASE must not override the sandbox-only provider endpoint.');
 }

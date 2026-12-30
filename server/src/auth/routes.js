@@ -16,6 +16,9 @@ import { appendAudit } from '../repositories/audit.js';
 import { enqueueEmail, claimAndSendEmail } from '../email/outbox.js';
 import { isCommonPassword } from './common-passwords.js';
 import { verifyGoogleIdToken } from './google.js';
+import { decrypt } from '../lib/crypto.js';
+import { verifyTotpCode } from '../lib/totp.js';
+import { rejectLoginChallenge, getLoginChallenge, consumeLoginChallenge, createLoginChallenge } from '../repositories/loginChallenges.js';
 
 const GLOBAL_ORG_ID = '00000000-0000-4000-8000-000000000000';
 
@@ -48,7 +51,61 @@ export function registerAuthRoutes(api) {
     return res.status(200).json({
       registrationEnabled: Number(env.REGISTRATION_ENABLED) === 1,
       googleClientId: env.GOOGLE_CLIENT_ID || null,
+      universalTransactionsEnabled: env.UNIVERSAL_TX_ENABLED === 1,
+      paymentMocksEnabled: env.POL_MOCK_ENABLED === 1,
     });
+  });
+
+  api.post('/auth/totp/verify', requireJsonBody, async (req, res, next) => {
+    try {
+      const schema = z.object({
+        challengeId: z.string().regex(/^[a-f0-9]{64}$/),
+        code: z.string().regex(/^\d{6}$/),
+      });
+      const parsed = schema.safeParse(req.body);
+      if (!parsed.success) throw buildError('VALIDATION_FAILED', 'Invalid TOTP challenge.', 400);
+
+      const challenge = await getLoginChallenge(GLOBAL_ORG_ID, { challengeHash: parsed.data.challengeId });
+      if (!challenge) throw buildError('TOTP_CHALLENGE_INVALID', 'TOTP challenge invalid or expired.', 401);
+
+      const userResult = await pool.query(
+        'SELECT id, email, display_name, totp_secret_enc, totp_enabled FROM users WHERE id = $1',
+        [challenge.user_id],
+      );
+      const user = userResult.rows[0];
+      if (!user || !user.totp_enabled || !user.totp_secret_enc) {
+        throw buildError('TOTP_NOT_ENABLED', 'TOTP is not enabled for this account.', 403);
+      }
+
+      let secret;
+      try {
+        secret = decrypt({ key: env.JOBENPAY_ENC_KEY, payload: user.totp_secret_enc, aad: 'totp_secret' });
+      } catch {
+        throw buildError('TOTP_SECRET_INVALID', 'TOTP secret could not be verified.', 403);
+      }
+      if (!verifyTotpCode(secret, parsed.data.code)) {
+        await rejectLoginChallenge(GLOBAL_ORG_ID, { challengeHash: parsed.data.challengeId });
+        throw buildError('INVALID_TOTP_CODE', 'Invalid TOTP code.', 401);
+      }
+
+      await consumeLoginChallenge(GLOBAL_ORG_ID, { challengeHash: parsed.data.challengeId });
+      const membership = await findFirstMembership(GLOBAL_ORG_ID, user.id);
+      const currentOrgId = membership?.org_id || GLOBAL_ORG_ID;
+      const sessionInfo = await createSession(GLOBAL_ORG_ID, {
+        userId: user.id,
+        currentOrgId,
+        csrfSecret: challenge.csrf_secret,
+        expiresAt: new Date(Date.now() + 12 * 60 * 60 * 1000),
+      });
+      res.cookie('jp_sid', sessionInfo.token, cookieOptions());
+      return res.status(200).json({
+        ok: true,
+        user: { id: user.id, email: user.email, displayName: user.display_name },
+        csrfToken: challenge.csrf_secret,
+      });
+    } catch (error) {
+      return next(error);
+    }
   });
 
   // POST /api/v1/auth/register
@@ -406,7 +463,7 @@ export function registerAuthRoutes(api) {
       if (existing) {
         // User exists -> Check account lockout
         if (existing.locked_until && new Date(existing.locked_until) > new Date()) {
-          return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'Account locked.' });
+          return res.status(200).json({ ok: false, message: 'Authentication failed.' });
         }
 
         // Ensure email is marked verified since verified by Google and link Google account
@@ -454,10 +511,22 @@ export function registerAuthRoutes(api) {
           });
         }
 
-        // Reset login failures
+        // Reset login failures and require TOTP before creating a session.
         await resetLoginFailure(GLOBAL_ORG_ID, existing.id);
-
         const csrfSecret = crypto.randomBytes(32).toString('hex');
+        if (existing.totp_enabled) {
+          const challenge = await createLoginChallenge(GLOBAL_ORG_ID, {
+            userId: existing.id,
+            csrfSecret,
+          });
+          return res.status(200).json({
+            ok: false,
+            requiresTotp: true,
+            challengeId: challenge.challengeHash,
+            expiresAt: challenge.expires_at,
+          });
+        }
+
         const sessionInfo = await createSession(GLOBAL_ORG_ID, {
           userId: existing.id,
           currentOrgId: currentOrgId || GLOBAL_ORG_ID,

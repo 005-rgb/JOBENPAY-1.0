@@ -21,12 +21,14 @@ const RETRYABLE_SQLSTATES = new Set([
 export async function withTx(fn, optionsOrDb = {}) {
   let db = pool;
   let maxRetries = 3;
+  let orgId = null;
 
   if (optionsOrDb && (typeof optionsOrDb.query === 'function' || typeof optionsOrDb.connect === 'function')) {
     db = optionsOrDb;
   } else if (optionsOrDb && typeof optionsOrDb === 'object') {
     if (optionsOrDb.db) db = optionsOrDb.db;
     if (typeof optionsOrDb.maxRetries === 'number') maxRetries = optionsOrDb.maxRetries;
+    if (typeof optionsOrDb.orgId === 'string') orgId = optionsOrDb.orgId;
   }
 
   let attempt = 0;
@@ -37,6 +39,9 @@ export async function withTx(fn, optionsOrDb = {}) {
 
     try {
       await client.query('BEGIN');
+      if (orgId) {
+        await client.query("SELECT set_config('app.org_id', $1, true)", [orgId]);
+      }
       const result = await fn(client);
       await client.query('COMMIT');
       return result;

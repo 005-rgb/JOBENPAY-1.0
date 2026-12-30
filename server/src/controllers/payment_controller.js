@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import pool from '../db/pool.js';
 import { toMinor } from '../db/money.js';
 import { AppError } from '../errors.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 import { PaymentOrchestrator } from '../services/payment/orchestrator.js';
 import {
   savePaymentMethod,
@@ -49,16 +50,7 @@ export function serializePayload(data) {
  * @returns {string | null}
  */
 export function resolveOrgId(req) {
-  return (
-    req.session?.current_org_id ||
-    req.org?.id ||
-    req.session?.org_id ||
-    req.user?.org_id ||
-    (typeof req.headers?.['x-org-id'] === 'string' ? req.headers['x-org-id'] : null) ||
-    (typeof req.query?.org_id === 'string' ? req.query.org_id : null) ||
-    (typeof req.body?.org_id === 'string' ? req.body.org_id : null) ||
-    null
-  );
+  return requireOrgId(req);
 }
 
 /**

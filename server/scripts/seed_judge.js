@@ -24,7 +24,6 @@ const JUDGE_CONFIG = {
   orgName: 'Apex Global Technologies Inc.',
   orgSlug: 'jobenpay-demo',
   judgeEmail: 'judge@jobenpay.io',
-  judgePassword: 'Password123!',
   environment: 'SANDBOX',
 };
 
@@ -92,6 +91,14 @@ const DEMO_VENDORS = [
 ];
 
 export async function seedJudgeDemoData(db = pool, { write = (msg) => process.stdout.write(msg) } = {}) {
+  if (env.NODE_ENV === 'production') {
+    throw new Error('Judge demo seed is prohibited in production.');
+  }
+  const judgePassword = process.env.SEED_JUDGE_PASSWORD;
+  if (judgePassword && judgePassword.length < 12) {
+    throw new Error('SEED_JUDGE_PASSWORD must contain at least 12 characters.');
+  }
+  const resolvedJudgePassword = judgePassword || crypto.randomBytes(24).toString('base64url');
   write('=== JOBENPAY Universal Transaction Engine - Judge Demo Permanent Seed ===\n');
 
   if (!env.JOBENPAY_ENC_KEY) {
@@ -125,8 +132,8 @@ export async function seedJudgeDemoData(db = pool, { write = (msg) => process.st
   const partnerOrgId = partnerOrgResult.rows[0].id;
 
   // 2. Ensure Judge User
-  write(`2. Ensuring Judge Account: ${JUDGE_CONFIG.judgeEmail} (Password: ${JUDGE_CONFIG.judgePassword})...\n`);
-  const passwordHash = await hashPassword(JUDGE_CONFIG.judgePassword);
+  write(`2. Ensuring Judge Account: ${JUDGE_CONFIG.judgeEmail}...\n`);
+  const passwordHash = await hashPassword(resolvedJudgePassword);
   let userId;
   const existingUser = await db.query(
     'SELECT id FROM users WHERE lower(email) = lower($1) LIMIT 1',
@@ -137,7 +144,7 @@ export async function seedJudgeDemoData(db = pool, { write = (msg) => process.st
     userId = existingUser.rows[0].id;
     await db.query(
       `UPDATE users
-       SET password_hash = $1, display_name = 'Devpost Judge (Principal Evaluator)',
+      SET password_hash = $1, display_name = 'JOBENPAY Demo Evaluator',
            email_verified_at = COALESCE(email_verified_at, now()),
            has_password = true, failed_login_count = 0, locked_until = NULL
        WHERE id = $2`,
@@ -146,7 +153,7 @@ export async function seedJudgeDemoData(db = pool, { write = (msg) => process.st
   } else {
     const createdUser = await db.query(
       `INSERT INTO users (email, password_hash, display_name, locale, email_verified_at, has_password)
-       VALUES ($1, $2, 'Devpost Judge (Principal Evaluator)', 'en', now(), true)
+      VALUES ($1, $2, 'JOBENPAY Demo Evaluator', 'en', now(), true)
        RETURNING id`,
       [JUDGE_CONFIG.judgeEmail, passwordHash]
     );
@@ -1119,7 +1126,7 @@ export async function seedJudgeDemoData(db = pool, { write = (msg) => process.st
 
   write('\n=== PERMANENT JUDGE DEMO SEED COMPLETED 100% ===\n');
   write(`Target Organization: ${JUDGE_CONFIG.orgName} (slug: ${JUDGE_CONFIG.orgSlug})\n`);
-  write(`Judge Credentials:   Email: ${JUDGE_CONFIG.judgeEmail} | Password: ${JUDGE_CONFIG.judgePassword}\n`);
+  write(`Judge Email:         ${JUDGE_CONFIG.judgeEmail}\n`);
   write(`Environment:         ${JUDGE_CONFIG.environment}\n`);
   write('--------------------------------------------------------------------------------\n');
   write('Categories Seeded:   All 15 Financial Categories (PAYOUT, SALE, INVOICE, REFUND,\n');

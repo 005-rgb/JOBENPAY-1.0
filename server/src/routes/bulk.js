@@ -9,6 +9,7 @@ import { AppError } from '../lib/errors.js';
 import { query } from '../db/pool.js';
 import { withTx } from '../db/tx.js';
 import { MAX_BULK_ITEMS } from '../../../shared/bulk.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const bulkRouter = Router();
 
@@ -28,7 +29,7 @@ const createBulkBodySchema = z.object({
 
 bulkRouter.post('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
 
     const idempotencyKey = req.header('Idempotency-Key');
@@ -87,8 +88,11 @@ bulkRouter.post('/', async (req, res, next) => {
         `SELECT id FROM mandates WHERE org_id = $1 AND environment = $2 AND status = 'ACTIVE' ORDER BY created_at DESC LIMIT 1`,
         [orgId, targetEnv]
       );
-      const mandateVersionId = mandateRes.rows[0]?.id || '00000000-0000-4000-8000-000000000003';
-      const agentId = req.agent?.id || '00000000-0000-4000-8000-000000000002';
+      const mandateVersionId = mandateRes.rows[0]?.id;
+      const agentId = req.agent?.id;
+      if (!mandateVersionId || !agentId) {
+        throw new AppError('UNAUTHENTICATED', 401, 'Authenticated agent and active mandate are required.');
+      }
       const requestHash = `hash_bulk_${Date.now()}_${idempotencyKey}`;
 
       // Insert parent intent
@@ -98,7 +102,7 @@ bulkRouter.post('/', async (req, res, next) => {
           amount_minor, currency, mandate_version_id,
           request_hash, idempotency_key, metadata, environment
         ) VALUES (
-          $1, $2, 'BULK', $3, 'SUBMITTED',
+          $1, $2, 'BULK', $3, 'NEEDS_APPROVAL',
           $4, $5, $6,
           $7, $8, $9, $10
         ) RETURNING *
@@ -135,7 +139,7 @@ bulkRouter.post('/', async (req, res, next) => {
             amount_minor, currency, counterparty_id, parent_intent_id,
             mandate_version_id, request_hash, idempotency_key, metadata, environment
           ) VALUES (
-            $1, $2, 'BULK', 'payout', 'SUBMITTED',
+            $1, $2, 'BULK', 'payout', 'NEEDS_APPROVAL',
             $3, $4, $5, $6,
             $7, $8, $9, $10, $11
           )
@@ -171,7 +175,7 @@ bulkRouter.post('/', async (req, res, next) => {
 
 bulkRouter.get('/:id', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.session?.org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     if (!orgId) throw new AppError('UNAUTHORIZED', 'Organization context required', 401);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -207,7 +211,7 @@ bulkRouter.get('/:id', async (req, res, next) => {
 
 bulkRouter.get('/', async (req, res, next) => {
   try {
-    const orgId = req.org?.id || req.session?.current_org_id || req.user?.org_id || '00000000-0000-4000-8000-000000000001';
+    const orgId = requireOrgId(req);
     const env = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
     const result = await query(`
       SELECT bb.*, ti.created_at

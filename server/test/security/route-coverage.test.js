@@ -6,11 +6,14 @@ import app from '../../src/app.js';
 function collectRoutes(stack, routes = []) {
   for (const layer of stack ?? []) {
     if (layer.route) {
-      routes.push({
-        path: layer.route.path,
-        methods: Object.keys(layer.route.methods),
-        handlers: layer.route.stack.map((item) => item.name),
-      });
+      const paths = Array.isArray(layer.route.path) ? layer.route.path : [layer.route.path];
+      for (const routePath of paths) {
+        routes.push({
+          path: routePath,
+          methods: Object.keys(layer.route.methods),
+          handlers: layer.route.stack.map((item) => item.name),
+        });
+      }
     } else if (layer.handle?.stack) {
       collectRoutes(layer.handle.stack, routes);
     }
@@ -26,6 +29,7 @@ test('route table protects session mutations and parameterized reads', () => {
     '/auth/verify-email',
     '/auth/resend-verification',
     '/auth/google',
+    '/auth/totp/verify',
     '/agent/v1/payout-requests',
     '/agent/v1/documents',
     '/agent/v1/refund-requests',
@@ -33,7 +37,7 @@ test('route table protects session mutations and parameterized reads', () => {
     '/mcp',
     '/webhooks/paypal/:webhookToken',
     '/webhooks/payments/:gateway',
-    '/payments/webhooks/:gateway',
+    '/api/v1/payments/webhooks/:gateway',
     // test-changed: PRD 3.0 multi-environment webhooks (sbx/live) are sessionless
     '/sbx/paypal',
     '/sbx/paypal/:webhookToken',
@@ -41,6 +45,8 @@ test('route table protects session mutations and parameterized reads', () => {
     '/live/paypal/:webhookToken',
     // test-changed: PRD 1.6 Open Trust Exchange, PRD 1.9 Secret Rotation & PRD 2.0 Ops endpoints are sessionless
     '/v1/verify/receipt',
+    '/verify/receipt',
+    '/verify/batch',
     '/v1/verify/batch',
     '/v1/handshake/initiate',
     '/v1/handshake/:handshake_id/respond',

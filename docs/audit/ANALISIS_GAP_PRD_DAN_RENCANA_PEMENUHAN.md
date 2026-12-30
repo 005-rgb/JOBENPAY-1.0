@@ -10,13 +10,13 @@ Berdasarkan perbandingan menyeluruh antara **PRD & Technical Blueprint v1.2** de
 
 | Kategori Lingkup | Definisi PRD (Bagian 4.4) | Jumlah Fitur | Selesai 100% | Parsial / Belum | % Penyelesaian |
 |---|---|---|---|---|---|
-| **Tier A (Wajib MVP)** | Komitmen utama lomba/hackathon (100 jam) | 39 fitur | **39 fitur** | 0 fitur kode (2 item operasional riil) | **100% (Kode)** / **95% (DoD Operasional)** |
+| **Tier A (Wajib MVP)** | Lingkup inti produk (100 jam) | 39 fitur | **39 fitur** | 0 fitur kode (2 item operasional riil) | **100% (Kode)** / **95% (DoD Operasional)** |
 | **Tier B (Bonus / Stretch)** | Fitur tambahan bernilai tinggi | 11 fitur | **2 fitur** | 9 fitur | **18,2%** |
-| **Tier C (Roadmap / Masa Depan)**| Fitur jangka panjang di luar siklus lomba | 6 fitur | 0 fitur | 6 fitur | **0%** (Sesuai rencana) |
+| **Tier C (Roadmap / Masa Depan)**| Fitur jangka panjang pascapeluncuran | 6 fitur | 0 fitur | 6 fitur | **0%** (Sesuai rencana) |
 | **Total Keseluruhan** | Seluruh arsitektur M1–M13 | 56 fitur | **41 fitur** | 15 fitur | **73,2%** |
 
 > [!NOTE]
-> **Status Tier A:** Seluruh fungsionalitas kode inti yang dijanjikan di Devpost (Tier A) telah **100% selesai dibangun**, memenuhi ambang batas cakupan pengujian (90,19% branch coverage, 280/280 tes lolos tanpa skip, 0 pelanggaran lint/guard), dan Landing Page publik `/` telah aktif dengan integrasi token murni.
+> **Status Tier A:** Seluruh fungsionalitas kode inti dalam baseline produk (Tier A) telah **100% selesai dibangun**, memenuhi ambang batas cakupan pengujian pada saat audit, dan Landing Page publik `/` telah aktif dengan integrasi token murni.
 >
 > Hal yang belum selesai 100% di codebase terbagi menjadi dua kategori:
 > 1. **Kesiapan Operasional Tier A**: Verifikasi akun PayPal Developer Sandbox riil (`real:preflight`) dan deployment ke hosting cPanel Passenger (`nh.jobenapp.cloud`) dengan basis data PostgreSQL TLS produksi (terkendala kredensial eksternal pemilik).

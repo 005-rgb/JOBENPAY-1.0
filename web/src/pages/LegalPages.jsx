@@ -198,7 +198,7 @@ export function PartnersPage() {
             <li><strong>PayPal Developer Ecosystem:</strong> Deep integration with PayPal Sandbox across all 15 financial categories including Payouts, Orders v2, and Subscriptions.</li>
             <li><strong>NIST Post-Quantum Cryptography:</strong> Compliant with FIPS 204 ML-DSA-65 and ML-KEM-768 for quantum-resilient signature verification.</li>
             <li><strong>Open Trust Exchange (OTE):</strong> Cross-organizational trust federation using Signed Authorization Records (SAR v1.1).</li>
-            <li><strong>Devpost Innovation Benchmarks:</strong> Complete evaluation harnesses, synthetic test suites, and automated adversarial verification.</li>
+            <li><strong>Assurance & Verification:</strong> Evaluation harnesses, synthetic test suites, and automated adversarial verification.</li>
           </ul>
 
           <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>

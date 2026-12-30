@@ -8,7 +8,7 @@
 [![Tests](https://img.shields.io/badge/Tests-1%2C132%20Passed-success?style=flat&logo=checkmarx&logoColor=white)](server/test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Official Submission for the PayPal AI Hackathon 2026**  
+> **Trust infrastructure for agentic commerce**
 > *Autonomous AI agents are closing deals and issuing invoices. JOBENPAY ensures they never move a single cent without mathematical proof, cryptographic provenance, and human-in-the-loop authorization.*
 
 ---
@@ -36,15 +36,15 @@ Every transaction proposal originating from an AI agent is subjected to a batter
 
 ---
 
-## 2. Demo: hosted URL + judge credentials
+## 2. Demo: hosted URL + evaluator credentials
 
 - Hosted demo: https://nh.jobenapp.cloud
-- Judge account: `judge@jobenpay.io`
-- Judge password: `Password123!`
+- Demo evaluator account: `judge@jobenpay.io`
+- Demo evaluator password: set `SEED_JUDGE_PASSWORD` (minimum 12 characters) or let the development seed generate a random password shown once.
 
 Demo data is synthetic, and payment operations are restricted to PayPal Sandbox. Seed script is available via `npm run seed:judge`.
 
-### Interactive Judge Tour
+### Interactive Product Tour
 
 | Route | Feature Area | What to Inspect |
 |---|---|---|
@@ -181,22 +181,21 @@ JOBENPAY utilizes **Gemini 3.8 Flash** as its core intelligence and code generat
 
 - The hash-chained ledger and digital signatures provide mathematical evidence of internal record integrity. They do not prove that an operator could not recreate or replace the database.
 - Approvals and ledger entries are signed by the server; approval signatures are not held by an independent client key.
-- The interface follows selected PayPal Business interaction patterns, but JOBENPAY is an independent hackathon prototype.
+- The interface follows selected PayPal Business interaction patterns, but JOBENPAY is an independent financial software product.
 - AI output is treated as untrusted data and cannot override deterministic rejection or approval requirements.
 - PayPal calls are restricted exclusively to the Sandbox testing environment.
 
 ---
 
-## 7. Built during the submission period
+## 7. Core system capabilities
 
-The project was built and expanded across structured phases (F0 through F9):
+The system provides:
 - **15 Universal Categories (28 Sub-type pairs):** PAYOUT, SALE, REFUND, VOID, PARTIAL, DOWN_PAYMENT, INVOICE, DISPUTE, SCHEDULED, RECURRING, BULK, SPLIT, TRANSFER, FINANCING, and DEBIT.
 - **Double-Entry Ledger Architecture:** Every transaction generates strictly balanced debit/credit legs enforced by PostgreSQL DB trigger (`SUM(DEBIT) = SUM(CREDIT)` per currency). Entries are signed with Ed25519 and chained via SHA-256 tamper-evident hashes.
 - **Multi-Level Idempotency:** Tenant-scoped `Idempotency-Key` and derived PayPal request IDs (`jp_{intent_id}_{step}`) prevent duplicate executions across network interruptions or worker retries.
 - **Staged Decision Policy Engine:** Deterministic rule evaluation (Stages A/B) with monotonic AI tightening (Stage C) where AI can strictly tighten policies (REJECT / REQUIRE_APPROVAL) and is strictly forbidden from loosening decisions.
 - **Daily Reconciliation:** Background reconciliation worker (`reconcile_daily`) verifying legs, settlement records, and provider state with automated mismatch detection and freeze alerts.
-- **Systemic Zero-Leak Enforcement:** 1,132 automated tests including 5 adversarial IDOR and Cross-Environment leakage tests, ensuring absolute isolation between Sandbox and Live environments.
-- **Comprehensive Test Suite:** Over 1,132 automated tests across unit, integration, concurrency, chaos disruptions, security fuzzing, IDOR, and AI adversarial evals with 100% green exit code.
+- **Environment Isolation:** Provider and transaction data are isolated by environment, with explicit SANDBOX, PRODUCTION, and SIMULATED labels.
 
 ---
 
@@ -219,7 +218,7 @@ npm test
 ```
 
 For manual verification on the web UI:
-1. Log in with the Judge account (`judge@jobenpay.io` / `Password123!`).
+1. Log in with the configured demo evaluator account using `SEED_JUDGE_PASSWORD` or the random password generated during development seed.
 2. **Approvals (`/approvals`):** Buka menu Approvals, lihat transaksi yang menunggu persetujuan manusia ($150.00 Northwind Studio) lengkap dengan Decision Integrity Proof (DIP) dan Intent Anchor.
 3. **Security (`/security`):** Buka menu Security untuk melihat Post-Quantum Cryptography (PQC ML-DSA-65) keys, SLSA Level 3 attestations, dan verifikasi integritas hash chain.
 4. **Transactions (`/transactions`):** Inspect transactions across all 15 categories with balanced double-entry ledger legs (`SUM(DEBIT) = SUM(CREDIT)`).
@@ -236,7 +235,7 @@ For manual verification on the web UI:
 - **Pure Architectural Standards:** Built in pure ECMAScript 2023 with zero native dependencies, multi-tenant row-level security, and strict transaction isolation.
 - **Model Context Protocol (MCP):** Turnkey JSON-RPC server ready for integration into any modern AI agent framework.
 
-### Hackathon Alignment & Roadmap
+### Operational Boundaries & Roadmap
 - **Sandbox & Simulation Boundaries:** PayPal operations are strictly restricted to the PayPal Sandbox environment. Tier C categories (`FINANCING` and `DEBIT`) run via the deterministic `PartnerSimulatorProvider` with explicit `[SIMULATED]` labeling and zero external network exposure.
 - **Internal Ledger Accounting:** As defined in PRD 1.3 §0, liability and escrow accounts represent internal book accounts rather than banking escrow or credit facilities.
 - **Key Rotation & Disaster Recovery:** Operational runbook for AES-256-GCM and Ed25519 key rotation, point-in-time recovery, and dead-letter queue resolution is documented in [docs/OPERATIONS.md](docs/OPERATIONS.md).

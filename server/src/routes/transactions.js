@@ -19,14 +19,13 @@ import {
 import { generateSar, computeSarHash, SAR_VERSION } from '../services/sar.js';
 import { explainReasonCodes, TEMPLATES_ID } from '../services/decision/explain.js';
 import { appendEntry, LEDGER_TYPES } from '../services/ledger.js';
-import { useGrant } from '../repositories/stepUp.js';
+import { consumeGrant } from '../repositories/stepUp.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 
 export const transactionsRouter = Router();
 
-const GLOBAL_ORG_ID = '00000000-0000-4000-8000-000000000001';
-
 function resolveOrgId(req) {
-  return req.org?.id || req.session?.current_org_id || req.user?.org_id || GLOBAL_ORG_ID;
+  return requireOrgId(req);
 }
 
 function resolveProvider(category, env) {
@@ -371,8 +370,16 @@ transactionsRouter.post('/', async (req, res, next) => {
     } = parsed.data;
 
     const amountMinorBigInt = BigInt(amountMinor);
-    const agentId = req.agent?.id || '00000000-0000-4000-8000-000000000001';
-    const mandateVersionId = req.mandate?.versionId || '00000000-0000-4000-8000-000000000001';
+    const agentId = req.agent?.id;
+    const mandateVersionId = req.mandate?.versionId;
+    const createdByUserId = req.user?.id || null;
+    const createdByAgentId = req.agent?.id || null;
+    if (!agentId || !mandateVersionId) {
+      throw new AppError('UNAUTHENTICATED', 401, 'Authenticated agent and mandate context are required.');
+    }
+    if (Boolean(createdByUserId) === Boolean(createdByAgentId)) {
+      throw new AppError('UNAUTHENTICATED', 401, 'Exactly one authenticated transaction creator is required.');
+    }
 
     const targetEnv = (req.environment || req.headers['x-jobenpay-environment'] || req.headers['x-environment'] || 'SANDBOX').toUpperCase();
 
@@ -412,27 +419,19 @@ transactionsRouter.post('/', async (req, res, next) => {
 
       // 3. Determine initial gate status
       // Tier C categories always require approval per PRD
-      const requiresApproval =
-        category === 'FINANCING' ||
-        category === 'DEBIT' ||
-        amountMinorBigInt > 100000n; // > $1000 threshold
-
       const isShadow = Boolean(req.body.shadow_mode || req.body.shadowMode || metadata?.shadow_mode);
-      let initialStatus = requiresApproval ? 'NEEDS_APPROVAL' : 'APPROVED';
-      if (isShadow && initialStatus === 'APPROVED') {
-        initialStatus = 'SHADOW_COMPLETED';
-      }
+      const initialStatus = 'NEEDS_APPROVAL';
 
       const enrichedMeta = {
         ...metadata,
         shadow_mode: isShadow,
         is_shadow: isShadow,
         agentReason: agentReason || 'Submitted via UI transaction builder',
-        reasonCodes: requiresApproval
-          ? (category === 'FINANCING' || category === 'DEBIT'
-              ? ['TIER_C_REQUIRES_APPROVAL', 'AMOUNT_REQUIRES_APPROVAL']
-              : ['AMOUNT_REQUIRES_APPROVAL'])
-          : (isShadow ? ['SHADOW_MODE_EVALUATED'] : []),
+        reasonCodes: [
+          'MANUAL_APPROVAL_REQUIRED',
+          ...(category === 'FINANCING' || category === 'DEBIT' ? ['TIER_C_REQUIRES_APPROVAL'] : []),
+          ...(isShadow ? ['SHADOW_MODE_EVALUATED'] : []),
+        ],
       };
 
       // 4. Insert transaction intent
@@ -440,8 +439,9 @@ transactionsRouter.post('/', async (req, res, next) => {
         `INSERT INTO transaction_intents (
            org_id, agent_id, category, sub_type, status,
            amount_minor, currency, counterparty_id, parent_intent_id,
-           mandate_version_id, request_hash, idempotency_key, metadata, environment
-         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+           mandate_version_id, request_hash, idempotency_key, metadata, environment,
+           created_by_user_id, created_by_agent_id
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
          RETURNING *`,
         [
           orgId,
@@ -458,6 +458,8 @@ transactionsRouter.post('/', async (req, res, next) => {
           idempotencyKey,
           JSON.stringify(enrichedMeta),
           targetEnv,
+          createdByUserId,
+          createdByAgentId,
         ]
       );
 
@@ -470,7 +472,7 @@ transactionsRouter.post('/', async (req, res, next) => {
           const legs = rule.legs({
             ...intentRow,
             amountMinor: amountMinorBigInt,
-            counterpartyId: counterpartyId || '00000000-0000-4000-8000-000000000001',
+            counterpartyId: counterpartyId ?? null,
           });
           for (const leg of legs) {
             await tx.query(
@@ -505,7 +507,10 @@ transactionsRouter.post('/', async (req, res, next) => {
           amountMinor: amountMinorBigInt.toString(),
           currency,
           is_shadow: isShadow,
-          actor: { kind: 'USER', id: req.user?.id || 'builder' },
+          actor: {
+            kind: createdByUserId ? 'USER' : 'AGENT',
+            id: createdByUserId || createdByAgentId,
+          },
         },
       });
 
@@ -556,17 +561,27 @@ transactionsRouter.post('/:id/decision', async (req, res, next) => {
         throw err;
       }
 
-      // Check step-up if amount > $5000 or TIER C
+      if (!current.created_by_user_id && !current.created_by_agent_id) {
+        throw new AppError('CREATOR_ATTRIBUTION_REQUIRED', 403, 'Transactions without creator attribution cannot be approved.');
+      }
+      if (current.created_by_user_id && current.created_by_user_id === req.user?.id) {
+        throw new AppError('SELF_APPROVAL_FORBIDDEN', 403, 'Transaction creators cannot approve their own transactions.');
+      }
+
       const amountBigInt = BigInt(current.amount_minor);
-      const requiresStepUp = amountBigInt >= 500000n || current.category === 'FINANCING' || current.category === 'DEBIT';
-      if (requiresStepUp && decision === 'APPROVE' && req.session) {
-        const grant = await useGrant(orgId, {
-          grantId: stepUpGrantId,
-          purpose: 'APPROVE_ABOVE_THRESHOLD',
+      if (decision === 'APPROVE') {
+        if (!req.session?.id || !req.user?.id) {
+          throw new AppError('UNAUTHENTICATED', 401, 'Authenticated human approval session is required.');
+        }
+        const grantId = req.get('x-step-up-grant') || stepUpGrantId;
+        const granted = await consumeGrant(tx, orgId, {
+          grantId,
+          userId: req.user.id,
           sessionId: req.session.id,
+          purpose: 'APPROVE_ABOVE_THRESHOLD',
         });
-        if (!grant) {
-          throw new AppError('STEP_UP_REQUIRED', 'Step-up authentication required for high-value / Tier C approval', 401);
+        if (!granted) {
+          throw new AppError('STEP_UP_REQUIRED', 403, 'Step-up authentication is required for every transaction approval.');
         }
       }
 
@@ -588,7 +603,7 @@ transactionsRouter.post('/:id/decision', async (req, res, next) => {
           const legs = rule.legs({
             ...current,
             amountMinor: amountBigInt,
-            counterpartyId: current.counterparty_id || '00000000-0000-4000-8000-000000000001',
+            counterpartyId: current.counterparty_id,
           });
           for (const leg of legs) {
             await tx.query(

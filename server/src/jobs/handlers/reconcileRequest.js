@@ -44,7 +44,9 @@ export async function reconcileRequest(job, { db, paypalFor = defaultPaypalFor }
   ]);
   if (!request || request.status !== 'EXECUTED' || !execution?.paypal_ref) return;
 
-  const paypal = await paypalFor(orgId, { db });
+  const environment = request.environment || job.payload?.environment;
+  if (!environment) throw new TypeError('reconcile_request requires explicit transaction environment.');
+  const paypal = await paypalFor(orgId, { environment, db });
   const pollAttempt = Number(job.payload.pollAttempt) || 0;
   let result;
   try {

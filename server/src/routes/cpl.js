@@ -2,6 +2,7 @@
 import { Router } from 'express';
 import { query } from '../db/pool.js';
 import { AppError } from '../lib/errors.js';
+import { requireOrgId } from '../middleware/tenantContext.js';
 import { getCognitiveSnapshot, listCognitiveSnapshots } from '../services/snapshot_service.js';
 import {
   evaluateCplForRequest,
@@ -9,7 +10,7 @@ import {
 } from '../services/cpl_service.js';
 
 function resolveOrgId(req) {
-  return req.org?.id || req.session?.current_org_id || req.user?.org_id || req.body?.org_id;
+  return requireOrgId(req);
 }
 
 async function assertRequestBelongsToOrg(requestId, orgId) {
